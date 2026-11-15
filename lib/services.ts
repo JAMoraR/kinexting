@@ -28,8 +28,8 @@ export const services: Service[] = [
     title: 'Chatbot para WhatsApp con inteligencia artificial | Kinexting',
     description: 'Atiende preguntas frecuentes, reúne datos de prospectos y organiza el seguimiento con un chatbot de WhatsApp con IA adaptado a tu negocio.',
     eyebrow: 'Atención y seguimiento',
-    headline: 'Cada conversación puede ser el inicio de una venta.',
-    intro: 'Ayuda a tus clientes a encontrar respuestas en WhatsApp y entrega a tu equipo la información que necesita para continuar la atención. Diseñamos el asistente alrededor de tus servicios, horarios y forma de trabajar.',
+    headline: 'Chatbot de WhatsApp con IA para tu negocio.',
+    intro: 'Un chatbot de WhatsApp con IA es un asistente que interpreta preguntas y responde con información de tu negocio. Kinexting configura sus respuestas, los datos que solicita y cuándo deriva la conversación a tu equipo. Las acciones de agenda y CRM se definen según las integraciones del proyecto.',
     visual: { label: 'Una conversación, un siguiente paso', steps: ['El cliente pregunta', 'La IA orienta y reúne datos', 'Tu equipo continúa la atención'], caption: 'Flujo ilustrativo de atención. Las respuestas y acciones se definen durante la configuración.' },
     benefits: [
       { title: 'Respuestas con contexto', description: 'Organiza preguntas frecuentes, horarios, servicios y condiciones para que el asistente pueda orientar con información aprobada por tu negocio.' },
@@ -49,7 +49,7 @@ export const services: Service[] = [
     slug: 'desarrollo-web', name: 'Desarrollo web',
     title: 'Desarrollo web para negocios y profesionales | Kinexting',
     description: 'Sitios web claros, adaptables a móviles y preparados para crecer. Presenta tus servicios y facilita que tus visitantes contacten a tu negocio.',
-    eyebrow: 'Tu presencia digital', headline: 'Una web que explica tu valor y facilita el contacto.',
+    eyebrow: 'Tu presencia digital', headline: 'Desarrollo web para negocios y profesionales.',
     intro: 'Convertimos la información de tu negocio en una experiencia clara: qué ofreces, para quién y cómo dar el siguiente paso. Desde una página de presentación hasta un sitio con secciones e integraciones definidas a tu medida.',
     visual: { label: 'Un recorrido pensado para tus visitantes', steps: ['Descubre tu propuesta', 'Explora tus servicios', 'Contacta a tu negocio'], caption: 'Recorrido ilustrativo. El diseño final se adapta al contenido y a los objetivos de tu proyecto.' },
     benefits: [
@@ -70,7 +70,7 @@ export const services: Service[] = [
     slug: 'automatizacion-negocios', name: 'Automatización de negocios',
     title: 'Automatización de procesos para negocios | Kinexting',
     description: 'Conecta herramientas y reduce tareas repetitivas en tu negocio. Diseñamos flujos de seguimiento y gestión con reglas, controles y alcance definidos.',
-    eyebrow: 'Procesos conectados', headline: 'Menos tareas repetidas. Más tiempo para tu negocio.',
+    eyebrow: 'Procesos conectados', headline: 'Automatización de procesos para tu negocio.',
     intro: 'Identificamos dónde se repite trabajo y diseñamos flujos para mover información entre tus herramientas. Empezamos por un proceso concreto, con reglas claras y un resultado que puedas comprobar.',
     visual: { label: 'Del trabajo manual a un flujo conectado', steps: ['Se recibe una solicitud', 'Se organiza la información', 'Se activa el seguimiento'], caption: 'Flujo ilustrativo. Las conexiones dependen de las herramientas y permisos disponibles.' },
     benefits: [

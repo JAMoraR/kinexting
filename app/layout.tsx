@@ -1,6 +1,8 @@
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import StructuredData from '@/components/structured-data'
+import { SITE_URL, organizationSchema, websiteSchema } from '@/lib/site'
 import { ThemeProvider } from '@/components/theme-provider'
 
 export const viewport: Viewport = {
@@ -10,11 +12,8 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.kinexting.com'),
+  metadataBase: new URL(SITE_URL),
   title: 'WhatsApp con IA, CRM y páginas web | Kinexting',
-  alternates: {
-    canonical: '/',
-  },
   keywords: 'Kinexting, digitalización, negocio, crecimiento',
   authors: [
     {
@@ -80,8 +79,6 @@ export const metadata: Metadata = {
         alt: 'Kinexting',
       },
     ],
-    creator: '@kinexting',
-    site: '@kinexting',
   },
   icons: {
     icon: '/favicon.png',
@@ -95,9 +92,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning className="scroll-smooth">
+    <html lang="es-MX" suppressHydrationWarning className="scroll-smooth">
       <Analytics />
       <body className="overflow-x-hidden antialiased selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:bg-cyan-500/20 dark:selection:text-cyan-300">
+        <StructuredData data={{ '@context': 'https://schema.org', '@graph': [organizationSchema, websiteSchema] }} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}
         </ThemeProvider>

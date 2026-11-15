@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { services } from '@/lib/services'
 
-const SITE_URL = 'https://www.kinexting.com'
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -32,11 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/legal/cancelacion-y-facturacion`,
       changeFrequency: 'yearly',
       priority: 0.4,
-    },
-    {
-      url: `${SITE_URL}/checkout`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
     },
   ]
 }

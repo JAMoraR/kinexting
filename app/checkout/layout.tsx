@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
   title: 'Checkout | Kinexting',
   description:
     'Contrata tu plan de hosting, web o chatbot en Kinexting de forma segura y personaliza los extras para tu negocio.',

@@ -10,7 +10,9 @@ Captar búsquedas de negocios de servicios que necesitan atención por WhatsApp,
 | --- | --- | --- |
 | / | WhatsApp con IA y CRM para negocios | chatbot, automatización de atención, soluciones web |
 | /waitlist | asistente de WhatsApp con IA y agenda automática | CRM de prospectos, página web y catálogo, cobros y suscripciones, validador de ideas |
-| /configurar-plan | configurar y contratar un plan Kinexting | opciones y extras de los planes actuales |
+| /chatbot-whatsapp-ia | chatbot para WhatsApp con IA | agenda, CRM e integración según proyecto |
+| /desarrollo-web | desarrollo web para negocios | páginas, formularios e integraciones |
+| /automatizacion-negocios | automatización de procesos | seguimiento, validaciones y conexiones entre herramientas |
 
 Validar estas hipótesis con consultas reales en Search Console. No crear seis páginas casi iguales para repetir palabras clave. Publicar páginas independientes cuando haya información suficiente sobre funcionamiento, requisitos, límites y ejemplos originales de cada herramienta.
 
@@ -25,11 +27,11 @@ Validar estas hipótesis con consultas reales en Search Console. No crear seis p
 
 ## Al publicar
 
-1. Verificar que https://kinexting.com sea el dominio final en Vercel. Configurar la redirección permanente desde www si todavía no existe; comprobar que todas las variantes HTTP/HTTPS y www converjan en un único destino sin bucles.
+1. El 15 de noviembre de 2026 se comprobó la redirección pública de https://kinexting.com/ a https://www.kinexting.com/. El dominio canónico actual es **www**; conservarlo en sitemap, metadatos y enlaces. /configurar-plan redirige a /checkout, que se excluye de indexación y del sitemap.
 2. Inspeccionar / y /waitlist en Search Console, probar la URL publicada y solicitar indexación. Enviar /sitemap.xml a Google Search Console y Bing Webmaster Tools.
 3. Comprobar código HTTP 200, canonical, ausencia de X-Robots-Tag noindex y acceso de los rastreadores en CDN/WAF. robots.txt permite el rastreo público; esto no garantiza indexación. No hace falta habilitar rastreadores de entrenamiento para aparecer en respuestas de búsqueda.
 4. Validar JSON-LD con Schema Markup Validator. No se espera un resultado enriquecido por estos tipos ni se promete por las preguntas frecuentes.
-5. Medir Core Web Vitals en móvil con datos de campo. Revisar especialmente las animaciones del inicio y el contenido inicialmente transparente; comprobar legibilidad con JavaScript desactivado como mejora posterior.
+5. Medir Core Web Vitals en móvil con datos de campo. El contenido del inicio se mantiene visible antes de hidratar; las FAQ y un resumen de planes se entregan en HTML inicial. Ejecutar `pnpm build` y `python3 scripts/check-seo-output.py` para comprobar los metadatos, las respuestas, el sitemap y el índice editorial.
 6. Registrar como conversión únicamente un envío confirmado de la waitlist. Nunca enviar teléfonos, correos o nombres a herramientas de analítica.
 
 ## Medición
@@ -52,3 +54,8 @@ Probar mensualmente un conjunto estable de consultas en buscadores y asistentes:
 - Google: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 
 Google mantiene los fundamentos de SEO para sus experiencias de IA: contenido útil, indexable, enlaces internos y datos estructurados coherentes con el contenido visible. No exige archivos de IA ni marcado especial para AEO/GEO.
+
+
+## Auditoría GEO del 15 de noviembre de 2026
+
+Ver `GEO-AUDIT-REPORT.md` en la raíz del proyecto. El sitio público no bloqueaba las páginas comerciales en robots.txt. Se corrigieron respuestas FAQ ausentes del HTML inicial, bloques transparentes sin JavaScript y rutas administrativas/transaccionales indexables. Se añadió `llms.txt` como índice editorial opcional y se centralizó la entidad Kinexting. Permitir entrenamiento de modelos no es requisito para búsqueda; las decisiones sobre GPTBot o ClaudeBot son independientes.

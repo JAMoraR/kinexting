@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, CalendarCheck2, Check, CreditCard, Globe2, Lightbulb, MessageSquare, Sparkles, Users } from "lucide-react"
 import ThemeToggle from "@/components/theme-toggle"
+import { SITE_URL } from "@/lib/site"
 import { gestorFaqs } from "@/lib/seo"
 import StructuredData from "@/components/structured-data"
 import WaitlistForm from "@/components/waitlist-form"
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
   title, description,
   alternates: { canonical: "/waitlist" },
   robots: { index: true, follow: true },
-  openGraph: { title, description, url: "/waitlist" },
-  twitter: { title, description },
+  openGraph: { title, description, url: "/waitlist", siteName: "Kinexting", locale: "es_MX", type: "website", images: [{ url: "/og-social.png", width: 1200, height: 630, alt: "Plan gestor de Kinexting · En preparación" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-social.png"] },
 }
 
 const features = [
@@ -35,8 +36,20 @@ export default function WaitlistPage() {
         <div className="flex items-center gap-3 sm:gap-6"><a href="#beneficios" className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">Conoce el plan</a><ThemeToggle /><a href="#registro" className="rounded-md bg-indigo-600 px-3 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300">Reservar mi lugar</a></div>
       </div>
     </header>
-    <StructuredData data={{ "@context": "https://schema.org", "@type": "WebPage", "@id": "https://www.kinexting.com/waitlist#page", url: "https://www.kinexting.com/waitlist", name: title, description, inLanguage: "es-MX", about: { "@type": "Service", name: "Plan gestor", description, provider: { "@id": "https://www.kinexting.com/#organization" } } }} />
+    <StructuredData data={{
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "WebPage", "@id": `${SITE_URL}/waitlist#webpage`, url: `${SITE_URL}/waitlist`, name: title, description, inLanguage: "es-MX", isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/waitlist#plan-gestor` }, breadcrumb: { "@id": `${SITE_URL}/waitlist#breadcrumb` } },
+        { "@type": "Service", "@id": `${SITE_URL}/waitlist#plan-gestor`, name: "Plan gestor (en preparación)", url: `${SITE_URL}/waitlist`, description, provider: { "@id": `${SITE_URL}/#organization` } },
+        { "@type": "BreadcrumbList", "@id": `${SITE_URL}/waitlist#breadcrumb`, itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Plan gestor · Lista de espera", item: `${SITE_URL}/waitlist` },
+        ] },
+        { "@type": "FAQPage", "@id": `${SITE_URL}/waitlist#faq`, isPartOf: { "@id": `${SITE_URL}/waitlist#webpage` }, mainEntity: gestorFaqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
+      ],
+    }} />
     <main>
+      <nav aria-label="Ruta de navegación" className="container pt-5 text-sm text-muted-foreground"><ol className="flex flex-wrap gap-2"><li><Link href="/" className="underline underline-offset-4">Inicio</Link></li><li aria-hidden="true">/</li><li aria-current="page">Plan gestor · Lista de espera</li></ol></nav>
       <section className="relative isolate overflow-hidden border-b">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.12),transparent_60%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(34,211,238,0.10),transparent_60%)]" />
         <div className="container grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">

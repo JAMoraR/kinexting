@@ -1,16 +1,21 @@
+import type { Metadata } from 'next'
 import HomePage from '@/components/home-page'
+import DiscoveryOverview from '@/components/discovery-overview'
 import StructuredData from '@/components/structured-data'
+import { SITE_URL } from '@/lib/site'
+import { homeFaqs } from '@/lib/seo'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default function Home() {
   return <>
     <StructuredData data={{
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Organization', '@id': 'https://www.kinexting.com/#organization', name: 'Kinexting', url: 'https://www.kinexting.com', logo: 'https://www.kinexting.com/logos/fullBlack.png' },
-        { '@type': 'WebSite', '@id': 'https://www.kinexting.com/#website', url: 'https://www.kinexting.com', name: 'Kinexting', inLanguage: 'es-MX', publisher: { '@id': 'https://www.kinexting.com/#organization' } },
-        { '@type': 'WebPage', '@id': 'https://www.kinexting.com/#webpage', url: 'https://www.kinexting.com', name: 'WhatsApp con IA, CRM y páginas web | Kinexting', isPartOf: { '@id': 'https://www.kinexting.com/#website' }, about: { '@id': 'https://www.kinexting.com/#organization' }, inLanguage: 'es-MX' },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: 'WhatsApp con IA, CRM y páginas web | Kinexting', description: 'Chatbots de WhatsApp con IA, desarrollo web y automatización para negocios de servicios. Conoce también el Plan gestor en preparación.', isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#organization` }, inLanguage: 'es-MX' },
+        { '@type': 'FAQPage', '@id': `${SITE_URL}/#faq`, isPartOf: { '@id': `${SITE_URL}/#webpage` }, mainEntity: homeFaqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
       ],
     }} />
-    <HomePage />
+    <HomePage overview={<DiscoveryOverview />} />
   </>
 }

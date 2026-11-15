@@ -6,3 +6,14 @@ export const gestorFaqs = [
   { question: '¿Qué hará el validador de ideas de negocio?', answer: 'El validador está pensado para explorar ideas con base en los intereses actuales del mercado y encontrar señales de demanda antes de invertir. Estas señales sirven para orientar decisiones y no garantizan ventas ni el éxito de una idea.' },
   { question: '¿Cuánto costará y cuándo estará disponible el Plan gestor?', answer: 'Los precios y la fecha de disponibilidad todavía no se han anunciado. Registrarse en la lista de espera es gratis y no obliga a contratar. El beneficio anunciado para registros previos al lanzamiento es un mes gratis en la suscripción trimestral o tres meses gratis en la anual.' },
 ]
+
+
+// Answers shared by the visible homepage and its structured data.
+export const homeFaqs = [
+  { question: '¿Qué servicios ofrece Kinexting?', answer: 'Kinexting ofrece chatbots de WhatsApp con inteligencia artificial, desarrollo web y automatización de procesos para negocios de servicios. El alcance, las integraciones, los requisitos y los costos se revisan para cada proyecto antes de contratar.' },
+  { question: '¿Cómo se conecta un chatbot de WhatsApp con una agenda o un CRM?', answer: 'Primero se revisan las herramientas que utiliza el negocio, sus permisos y la compatibilidad de sus integraciones. El asistente puede reunir solicitudes; consultar disponibilidad, confirmar citas o registrar prospectos automáticamente depende del alcance contratado y de las conexiones disponibles.' },
+  { question: '¿Puedo integrar un chatbot en mi página web existente?', answer: 'Se revisa la plataforma de tu sitio y el método de conexión disponible. Un chat web, un formulario y una integración de datos tienen requisitos distintos. Antes de contratar se confirma qué puede conectarse, qué cambios necesita tu web y cómo se dará seguimiento a los mensajes.' },
+  { question: '¿Tengo que cambiar mi número de WhatsApp?', answer: 'Kinexting revisa primero la configuración de tu número y su compatibilidad con la conexión prevista. Antes de hacer cambios se explican los requisitos y el posible impacto en la operación. La conservación del historial y la conexión de otros canales deben confirmarse para cada caso.' },
+  { question: '¿El Plan gestor ya está disponible?', answer: 'El Plan gestor de Kinexting está en preparación y su nombre es provisional. Está previsto reunir asistente de WhatsApp con IA, agenda automática, CRM, página web y catálogo con chat, cobros y suscripciones, y un validador de ideas. Los precios y la fecha de lanzamiento aún no se han anunciado.' },
+  { question: '¿Cómo puedo consultar precios o solicitar un proyecto?', answer: 'Puedes consultar los planes en la página de inicio o escribir a contacto@kinexting.com con los servicios que necesitas y las herramientas que ya utilizas. El precio y las condiciones se confirman según el plan o la propuesta; no se debe asumir que todas las integraciones están incluidas.' },
+]

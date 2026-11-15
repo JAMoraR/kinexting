@@ -41,6 +41,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import PricingCard from "@/components/pricing-card"
+import { homeFaqs } from "@/lib/seo"
 import FaqAccordion from "@/components/faq-accordion"
 import Squares from '@/components/ui/reactbites/Backgrounds/Squares/Squares';
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -48,7 +49,7 @@ import ThemeToggle from "@/components/theme-toggle"
 import { COMPANY_NAME, buildPlanLink, mapCatalogPlansToPlans, PLAN_CATEGORY, type Plan, type PlanId, type PricingCatalogResponse } from "@/lib/plans"
 import Image from "next/image"
 
-export default function Home() {
+export default function Home({ overview }: { overview: React.ReactNode }) {
   const clientsAccessUrl = process.env.NODE_ENV === "production" ? "https://clientes.kinexting.com" : "http://localhost:3001"
 
   // Referencias para las secciones
@@ -193,8 +194,9 @@ export default function Home() {
   // Variantes para animaciones con curva exponencial fuerte (--ease-out)
   const EASE_OUT_EXPO: [number, number, number, number] = [0.23, 1, 0.32, 1]
 
+  // Content must remain readable before hydration; transitions only add movement.
   const fadeInUpVariants = useMemo(() => ({
-    hidden: { opacity: 0, y: isMobile ? 12 : 24 },
+    hidden: { opacity: 1, y: isMobile ? 12 : 24 },
     visible: {
       opacity: 1,
       y: 0,
@@ -208,7 +210,7 @@ export default function Home() {
   const getServiceCardMotion = (index: number, count: number, mobile: boolean) => {
     if (mobile) {
       return {
-        initial: { opacity: 0, y: 12 },
+        initial: { opacity: 1, y: 12 },
         whileInView: { opacity: 1, y: 0 },
         transition: {
           duration: 0.32,
@@ -225,8 +227,8 @@ export default function Home() {
 
     return {
       initial: isMiddleCard
-        ? { opacity: 0, y: 24 }
-        : { opacity: 0, x: slideFromLeft ? -48 : 48 },
+        ? { opacity: 1, y: 24 }
+        : { opacity: 1, x: slideFromLeft ? -48 : 48 },
       whileInView: { opacity: 1, x: 0, y: 0 },
       transition: {
         duration: 0.48,
@@ -238,7 +240,7 @@ export default function Home() {
   }
 
   const getFooterSideMotion = (side: "left" | "right", delay = 0, mobile: boolean) => ({
-    initial: { opacity: 0, x: mobile ? 0 : (side === "left" ? -32 : 32) },
+    initial: { opacity: 1, x: mobile ? 0 : (side === "left" ? -32 : 32) },
     whileInView: { opacity: 1, x: 0 },
     transition: {
       duration: mobile ? 0.32 : 0.48,
@@ -398,7 +400,7 @@ export default function Home() {
           </Link>
           <nav className="hidden md:flex gap-6">
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 1, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: 0.15, ease: EASE_OUT_EXPO }}
             >
@@ -414,7 +416,7 @@ export default function Home() {
               </Link>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 1, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: 0.2, ease: EASE_OUT_EXPO }}
             >
@@ -430,7 +432,7 @@ export default function Home() {
               </Link>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 1, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: 0.25, ease: EASE_OUT_EXPO }}
             >
@@ -446,7 +448,7 @@ export default function Home() {
               </Link>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 1, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: 0.3, ease: EASE_OUT_EXPO }}
             >
@@ -462,7 +464,7 @@ export default function Home() {
               </Link>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 1, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: 0.35, ease: EASE_OUT_EXPO }}
             >
@@ -597,8 +599,8 @@ export default function Home() {
             <div className="grid gap-8 md:grid-cols-2 md:gap-12 items-center">
               <div className="space-y-5 sm:space-y-6" ref={heroRef}>
                 <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  initial={{ opacity: 1, y: 16 }}
+                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 16 }}
                   transition={{ duration: 0.45, delay: 0.05, ease: EASE_OUT_EXPO }}
                 >
                   <Badge className="bg-white/10 text-white hover:bg-white/20 border-none text-xs sm:text-sm py-1 px-3">
@@ -606,8 +608,8 @@ export default function Home() {
                   </Badge>
                 </motion.div>
                 <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
+                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
                   transition={{ duration: 0.5, delay: 0.12, ease: EASE_OUT_EXPO }}
                   className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl xl:text-6xl/none text-balance leading-[1.12]"
                 >
@@ -617,16 +619,16 @@ export default function Home() {
                   </span>
                 </motion.h1>
                 <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
+                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
                   transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT_EXPO }}
                   className="max-w-[600px] text-sm sm:text-base text-white/90 md:text-xl leading-relaxed"
                 >
                   Automatiza tu atención en WhatsApp y Redes Sociales con Inteligencia Artificial. Centraliza citas, catálogo, empleados, analíticas y metas en una plataforma diseñada para hacer crecer tu facturación.
                 </motion.p>
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
+                  animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
                   transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT_EXPO }}
                   className="flex flex-col xs:flex-row sm:flex-row flex-wrap gap-3 sm:gap-4 pt-1"
                 >
@@ -657,12 +659,13 @@ export default function Home() {
                 </motion.div>
               </div>
               <motion.div
-                initial={{ opacity: 0, x: isMobile ? 0 : 40, y: isMobile ? 16 : 0 }}
-                animate={isHeroInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: isMobile ? 0 : 40, y: isMobile ? 16 : 0 }}
+                initial={{ opacity: 1, x: isMobile ? 0 : 40, y: isMobile ? 16 : 0 }}
+                animate={isHeroInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 1, x: isMobile ? 0 : 40, y: isMobile ? 16 : 0 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT_EXPO }}
                 className="relative mx-auto w-full max-w-[500px]"
               >
                 <div className="relative rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur elev-3">
+                  <p className="mb-3 text-xs text-white/70">Ejemplo ilustrativo de atención e interfaz.</p>
                   <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 pb-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <div className="flex gap-1 shrink-0">
@@ -679,7 +682,7 @@ export default function Home() {
 
                   <div className="mt-3 space-y-2 text-xs text-white/90 sm:text-sm">
                     <motion.div
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3, duration: 0.2 }}
                       className="flex max-w-full items-start gap-2 sm:max-w-[95%]"
@@ -692,7 +695,7 @@ export default function Home() {
                       </div>
                     </motion.div>
                     <motion.div
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.45, duration: 0.2 }}
                       className="ml-auto flex max-w-full flex-row-reverse items-start gap-2 sm:max-w-[95%]"
@@ -705,7 +708,7 @@ export default function Home() {
                       </div>
                     </motion.div>
                     <motion.div
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.6, duration: 0.2 }}
                       className="flex max-w-full items-start gap-2 sm:max-w-[95%]"
@@ -718,7 +721,7 @@ export default function Home() {
                       </div>
                     </motion.div>
                     <motion.div
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.75, duration: 0.2 }}
                       className="ml-auto flex max-w-full flex-row-reverse items-start gap-2 sm:max-w-[95%]"
@@ -734,7 +737,7 @@ export default function Home() {
 
                   {/* Widget CRM Live Sync */}
                   <motion.div
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 1 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.9, duration: 0.25 }}
                     className="mt-3 rounded-xl border border-cyan-200/50 bg-slate-950/70 p-2.5 sm:p-3 text-xs text-white shadow-lg backdrop-blur-sm"
@@ -766,6 +769,8 @@ export default function Home() {
           </div>
         </motion.section>
 
+        {overview}
+
         {/* Business Benefits Section - Rediseño Bento Grid Impeccable */}
         <section
           id="services"
@@ -779,13 +784,13 @@ export default function Home() {
           <div className="container relative z-10 mx-auto max-w-6xl">
             <div className="mb-10 sm:mb-14 text-center max-w-3xl mx-auto" ref={servicesHeaderRef}>
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={isServicesHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                initial={{ opacity: 1, y: 10 }}
+                animate={isServicesHeaderInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 10 }}
                 transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
                 className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-700 dark:text-cyan-300 mb-4"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                Impacto Real en tu Negocio
+                Atención y seguimiento para tu negocio
               </motion.div>
 
               <motion.h2
@@ -804,15 +809,17 @@ export default function Home() {
                 transition={{ delay: 0.12 }}
                 className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300"
               >
-                Automatiza la atención y convierte cada mensaje en una cita confirmada, sin saturar a tu equipo ni perder clientes por demoras.
+                Organiza la atención y el seguimiento de solicitudes para que tu equipo pueda continuar cada conversación. Las acciones automáticas dependen de las integraciones contratadas.
               </motion.p>
             </div>
+
+            <p className="mb-6 text-center text-sm text-muted-foreground">Las conversaciones, cifras y paneles mostrados son ejemplos ilustrativos; no representan resultados medidos de clientes.</p>
 
             {/* Bento Grid Asimétrico */}
             <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-12">
               {/* CARD 1: 7 cols - Atención 24/7 y Conversión en Vivo */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
@@ -836,7 +843,7 @@ export default function Home() {
                     Atención que nunca duerme: Convierte mensajes en ventas
                   </h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    El 68% de las consultas ocurren fuera de horario comercial. Tu agente IA responde en menos de 2 segundos, califica al cliente y asegura la cita en el acto.
+                    Atiende consultas fuera de tu horario con información definida por tu negocio. La confirmación de citas depende de la agenda y las integraciones incluidas en tu plan.
                   </p>
                 </div>
 
@@ -894,7 +901,7 @@ export default function Home() {
 
               {/* CARD 2: 5 cols - Agenda Automatizada & Cero Inasistencias */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.08, ease: EASE_OUT_EXPO }}
@@ -950,7 +957,7 @@ export default function Home() {
                     </div>
                     <div className="flex items-center justify-between gap-2 text-slate-600 dark:text-slate-300">
                       <span>Tasa de asistencia:</span>
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">+80% cumplimiento</span>
+                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">Seguimiento de asistencia</span>
                     </div>
                   </div>
                 </div>
@@ -958,7 +965,7 @@ export default function Home() {
 
               {/* CARD 3: 5 cols - Ahorro de Tiempo y Foco Operativo */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.14, ease: EASE_OUT_EXPO }}
@@ -982,7 +989,7 @@ export default function Home() {
                     Tu equipo enfocado en atender, no en contestar lo mismo
                   </h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    Filtra automáticamente las preguntas repetitivas de precios, servicios, dirección y formas de pago, liberando decenas de horas semanales.
+                    Orienta las preguntas repetitivas sobre precios, servicios, dirección y formas de pago para que tu equipo pueda concentrarse en consultas que requieren atención personal.
                   </p>
                 </div>
 
@@ -991,19 +998,16 @@ export default function Home() {
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                        ~20 hrs
+                        Menos recapturas
                       </span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400"> / semana liberadas</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400"> en tareas repetitivas</span>
                     </div>
                     <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400">
-                      87% consultas resueltas
+                      Respuestas con contexto
                     </span>
                   </div>
 
-                  {/* Barra de progreso de automatización */}
-                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                    <div className="h-full w-[87%] rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600" />
-                  </div>
+
 
                   <div className="mt-3 flex flex-wrap gap-1.5 pt-1 text-[10px]">
                     <span className="rounded-md bg-slate-200/70 px-2 py-0.5 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -1021,7 +1025,7 @@ export default function Home() {
 
               {/* CARD 4: 7 cols - Precisión Empresarial y Tono de Marca */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.18, ease: EASE_OUT_EXPO }}
@@ -1042,10 +1046,10 @@ export default function Home() {
                   </div>
 
                   <h3 className="mt-4 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                    Entrenado con tu negocio: Respuestas exactas y tono profesional
+                    Información de tu negocio y tono de tu marca
                   </h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    El agente aprende tus políticas de cancelación, catálogo de servicios, precios y promociones. Tus clientes reciben información 100% veraz y coherente con tu identidad de marca.
+                    Configura las políticas de cancelación, el catálogo, los precios y las promociones que puede consultar el asistente. Revisa sus respuestas y define cuándo debe intervenir tu equipo: la IA puede equivocarse.
                   </p>
                 </div>
 
@@ -1059,7 +1063,7 @@ export default function Home() {
                           Catálogo de Precios
                         </p>
                         <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                          Sincronizado al 100%
+                          Información configurada
                         </p>
                       </div>
                     </div>
@@ -1129,8 +1133,8 @@ export default function Home() {
           <div className="container relative z-10 mx-auto max-w-6xl">
             <div className="mb-10 sm:mb-14 text-center max-w-3xl mx-auto" ref={crmHeaderRef}>
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={isCrmHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                initial={{ opacity: 1, y: 10 }}
+                animate={isCrmHeaderInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 10 }}
                 transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
                 className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-300 mb-4"
               >
@@ -1162,7 +1166,7 @@ export default function Home() {
             <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-12">
               {/* MODULO 1: Bandeja Unificada (7 cols) */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
@@ -1229,7 +1233,7 @@ export default function Home() {
 
               {/* MODULO 2: Agenda y Citas 24/7 (5 cols) */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.08, ease: EASE_OUT_EXPO }}
@@ -1274,7 +1278,7 @@ export default function Home() {
 
               {/* MODULO 3: Catálogo de Servicios y Productos (5 cols) */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.12, ease: EASE_OUT_EXPO }}
@@ -1318,7 +1322,7 @@ export default function Home() {
 
               {/* MODULO 4: Promociones y Campañas (7 cols) */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.16, ease: EASE_OUT_EXPO }}
@@ -1364,7 +1368,7 @@ export default function Home() {
 
               {/* MODULO 5: Gestión de Empleados y Turnos (6 cols) */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.2, ease: EASE_OUT_EXPO }}
@@ -1415,7 +1419,7 @@ export default function Home() {
 
               {/* MODULO 6: Analíticas y Metas (Semanales, Mensuales, Anuales) (6 cols) */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: 0.24, ease: EASE_OUT_EXPO }}
@@ -1493,8 +1497,8 @@ export default function Home() {
 
             <Tabs value={billingCycle} onValueChange={(value) => setBillingCycle(value as "quarterly" | "annual")} className="w-full max-w-7xl mx-auto">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isPricingHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
+                animate={isPricingHeaderInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
                 className="flex justify-center mb-10"
               >
@@ -1571,7 +1575,7 @@ export default function Home() {
 
                     {/* Tarjeta Requerimientos Especiales / Enterprise */}
                     <motion.div
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={{ opacity: 1, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
@@ -1590,7 +1594,7 @@ export default function Home() {
                           </p>
                         </div>
                         <a
-                          href="https://wa.me/521234567890?text=Hola%2C%20quiero%20cotizar%20un%20plan%20a%20medida"
+                          href="mailto:contacto@kinexting.com?subject=Consulta%20sobre%20un%20plan%20a%20medida"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-full sm:w-auto shrink-0"
@@ -1672,7 +1676,7 @@ export default function Home() {
 
             {/* Desktop Full Comparison Table (hidden md:block) */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
@@ -1757,39 +1761,13 @@ export default function Home() {
               </motion.p>
             </div>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isFaqHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
+              animate={isFaqHeaderInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
               transition={{ duration: 0.45, delay: 0.18, ease: EASE_OUT_EXPO }}
               className="mx-auto max-w-3xl"
             >
               <FaqAccordion
-                items={[
-                  {
-                    question: "¿Qué diferencia existe entre el Plan Esencial y el Plan Omnicanal?",
-                    answer:
-                      "El Plan Esencial (Nivel 1) automatiza tu atención exclusivamente en WhatsApp e incluye el Sistema CRM completo. El Plan Omnicanal (Nivel 2) expande esa misma inteligencia a todas tus redes sociales (Instagram DMs, TikTok, Facebook Messenger) y añade un Chatbot Web integrable vía Webhook en tu sitio web existente, unificando todos los mensajes en una sola bandeja para tu equipo.",
-                  },
-                  {
-                    question: "¿Cómo se integra el Chatbot Web en mi página web existente?",
-                    answer:
-                      "Es sumamente rápido: te proporcionamos un webhook o un snippet de código de una sola línea listo para incrustar en cualquier plataforma (WordPress, Webflow, Shopify, React, HTML). No necesitas cambiar de servidor ni rehacer tu sitio web actual.",
-                  },
-                  {
-                    question: "¿El sistema CRM tiene algún costo adicional por usuario o empleado?",
-                    answer:
-                      "No. A diferencia de otros CRMs tradicionales que cobran una tarifa por cada usuario, en Kinexting el CRM viene 100% incluido en ambos niveles. Puedes dar de alta a todos los colaboradores de tu equipo, asignar turnos y gestionar citas sin pagar licencias adicionales.",
-                  },
-                  {
-                    question: "¿Cómo funcionan las metas (semanales, mensuales, anuales o plazo indeterminado)?",
-                    answer:
-                      "Puedes definir objetivos estratégicos de facturación, citas concretadas o tiempos de respuesta para tu negocio, asignándoles horizontes semanales, mensuales, anuales o de plazo abierto. El CRM actualiza el progreso en vivo con cada interacción y venta cerrada.",
-                  },
-                  {
-                    question: "¿Tengo que cambiar mi número de WhatsApp o mis cuentas de redes actuales?",
-                    answer:
-                      "No. Conectamos directamente tu número actual a través de la API Oficial de WhatsApp y vinculamos tus cuentas de Instagram, Facebook y TikTok. Conservas tus seguidores, tus chats históricos y tu identidad de marca intacta.",
-                  },
-                ]}
+                items={homeFaqs}
               />
             </motion.div>
           </div>
@@ -1800,8 +1778,8 @@ export default function Home() {
           <div className="container">
             <motion.div
               ref={ctaRef}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={isCtaInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
+              initial={{ opacity: 1, scale: 0.97 }}
+              animate={isCtaInView ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 0.97 }}
               transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
               className="rounded-2xl bg-gradient-to-br from-indigo-900 via-purple-800 to-indigo-900 p-6 sm:p-10 md:p-12 lg:p-16 relative overflow-hidden elev-3"
             >
@@ -1810,24 +1788,24 @@ export default function Home() {
               <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-indigo-600/30 blur-3xl" />
               <div className="relative z-10 max-w-3xl mx-auto text-center">
                 <motion.h2
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={isCtaInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  initial={{ opacity: 1, y: 16 }}
+                  animate={isCtaInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 16 }}
                   transition={{ duration: 0.4, delay: 0.1, ease: EASE_OUT_EXPO }}
                   className="text-2xl font-bold tracking-tighter text-white sm:text-4xl md:text-5xl"
                 >
                   Comienza hoy mismo con {COMPANY_NAME}
                 </motion.h2>
                 <motion.p
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={isCtaInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  initial={{ opacity: 1, y: 16 }}
+                  animate={isCtaInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 16 }}
                   transition={{ duration: 0.4, delay: 0.18, ease: EASE_OUT_EXPO }}
                   className="mt-3 sm:mt-4 text-sm sm:text-base text-white/90 md:text-xl"
                 >
                   Únete a los negocios y empresas que confían en nuestra tecnología para automatizar su atención, captar más clientes y potenciar sus resultados digitales.
                 </motion.p>
                 <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={isCtaInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  initial={{ opacity: 1, y: 16 }}
+                  animate={isCtaInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 16 }}
                   transition={{ duration: 0.4, delay: 0.25, ease: EASE_OUT_EXPO }}
                   className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
                 >
@@ -1866,7 +1844,7 @@ export default function Home() {
           <div className="container">
             <div className="grid gap-8 lg:grid-cols-2">
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -1955,7 +1933,7 @@ export default function Home() {
                 </div>
               </motion.div>
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1, ease: EASE_OUT_EXPO }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -2057,92 +2035,7 @@ export default function Home() {
               <p className="text-sm text-slate-400 mb-5 max-w-sm">
                 Soluciones digitales y automatización para negocios locales, profesionales y empresas. Optimiza tu operación, escala tus ventas y cuenta con soporte técnico especializado siempre que lo necesites.
               </p>
-              <div className="flex gap-2">
-                <a
-                  href="#"
-                  aria-label="Facebook de Kinexting"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-800/50 text-slate-400 hover:border-cyan-500/40 hover:text-white transition-colors"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4"
-                  >
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                  </svg>
-                </a>
-                <a
-                  href="#"
-                  aria-label="X / Twitter de Kinexting"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-800/50 text-slate-400 hover:border-cyan-500/40 hover:text-white transition-colors"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4"
-                  >
-                    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-                  </svg>
-                </a>
-                <a
-                  href="#"
-                  aria-label="Instagram de Kinexting"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-800/50 text-slate-400 hover:border-cyan-500/40 hover:text-white transition-colors"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4"
-                  >
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                </a>
-                <a
-                  href="#"
-                  aria-label="LinkedIn de Kinexting"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-800/50 text-slate-400 hover:border-cyan-500/40 hover:text-white transition-colors"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4"
-                  >
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                </a>
-              </div>
+              <a href="mailto:contacto@kinexting.com" className="text-sm text-slate-300 underline underline-offset-4">contacto@kinexting.com</a>
             </motion.div>
 
             {/* BLOQUE DERECHO - COLUMNA 1: Servicios */}

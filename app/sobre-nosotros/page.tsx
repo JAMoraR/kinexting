@@ -24,15 +24,22 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import StructuredData from "@/components/structured-data"
+import { SITE_URL } from "@/lib/site"
 import ThemeToggle from "@/components/theme-toggle"
 
+const title = "Sobre Kinexting | WhatsApp con IA, automatización y desarrollo web"
+const description = "Kinexting desarrolla asistentes de WhatsApp con IA, automatizaciones y sitios web para negocios de servicios. Conoce cómo trabajamos y el próximo Plan gestor."
+
 export const metadata: Metadata = {
-  title: "Sobre nosotros | Kinexting - Automatización con IA y CRM Todo-en-Uno",
-  description:
-    "Conoce la visión, tecnología y valores de Kinexting. Ayudamos a negocios de servicios a automatizar su atención en WhatsApp y redes sociales y centralizar su operación con un CRM integral.",
-  alternates: {
-    canonical: "/sobre-nosotros",
+  title,
+  description,
+  alternates: { canonical: "/sobre-nosotros" },
+  openGraph: {
+    title, description, url: "/sobre-nosotros", siteName: "Kinexting", locale: "es_MX", type: "website",
+    images: [{ url: "/og-social.png", width: 1200, height: 630, alt: "Sobre Kinexting" }],
   },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-social.png"] },
 }
 
 const pillars = [
@@ -40,7 +47,7 @@ const pillars = [
     title: "Atención Conversacional con IA",
     subtitle: "WhatsApp y Redes Sociales",
     description:
-      "Desarrollamos agentes inteligentes capaces de comprender preguntas frecuentes, calificar prospectos y agendar citas de forma 100% autónoma en segundos, las 24 horas del día.",
+      "Diseñamos asistentes para responder preguntas frecuentes con información aprobada por tu negocio y reunir datos de prospectos. Los canales, la conexión con agenda y la atención humana se acuerdan según el proyecto.",
     icon: Bot,
     badge: "Canales con IA",
     gradient: "from-blue-500/10 via-indigo-500/10 to-transparent",
@@ -50,7 +57,7 @@ const pillars = [
     title: "Sistema CRM Todo-en-Uno",
     subtitle: "Gestión Operativa Centralizada",
     description:
-      "Una plataforma intuitiva para consolidar citas, catálogo de servicios y productos, promociones, control de colaboradores, analíticas de rendimiento y seguimiento de metas semanales o anuales.",
+      "Revisamos cómo organizar contactos, solicitudes y seguimiento comercial. El CRM, la agenda y las conexiones necesarias se definen en el plan o propuesta que contrates.",
     icon: Layers,
     badge: "Plataforma Integral",
     gradient: "from-cyan-500/10 via-teal-500/10 to-transparent",
@@ -60,7 +67,7 @@ const pillars = [
     title: "Implementación & Soporte Humano",
     subtitle: "Acompañamiento Continuo",
     description:
-      "No dejamos el software a la deriva: configuramos tus flujos de conversación iniciales, cargamos tu catálogo y capacitamos a tu equipo para garantizar una transición fluida y medible.",
+      "Definimos contigo los flujos de conversación, la información de servicios y los criterios de revisión. Acordamos las pruebas, la puesta en marcha, el soporte y las responsabilidades de mantenimiento.",
     icon: Zap,
     badge: "Servicio B2B",
     gradient: "from-purple-500/10 via-pink-500/10 to-transparent",
@@ -70,7 +77,7 @@ const pillars = [
     title: "Transparencia & Seguridad",
     subtitle: "Infraestructura Confiable",
     description:
-      "Contratación transparente con periodos trimestrales y anuales en MXN, políticas claras de cancelación y resguardo riguroso de los datos de tus clientes e historial de chat.",
+      "Documentamos alcances, costos, condiciones de contratación y tratamiento de datos. Puedes consultar las políticas de privacidad, términos de servicio y cancelación antes de contratar.",
     icon: ShieldCheck,
     badge: "Confianza Jurídica",
     gradient: "from-emerald-500/10 via-green-500/10 to-transparent",
@@ -78,29 +85,29 @@ const pillars = [
   },
 ]
 
-const stats = [
+const highlights = [
   {
-    value: "< 10s",
-    label: "Tiempo de respuesta",
-    subtext: "IA autónoma respondiendo dudas y agendando al instante",
+    value: "WhatsApp",
+    label: "Atención con IA",
+    subtext: "Respuestas basadas en información y reglas acordadas con tu negocio",
     icon: Clock,
   },
   {
-    value: "24 / 7",
-    label: "Disponibilidad total",
-    subtext: "Cero prospectos perdidos en noches, fines de semana o festivos",
+    value: "Web",
+    label: "Presencia digital",
+    subtext: "Sitios adaptables para explicar tus servicios y facilitar el contacto",
     icon: Sparkles,
   },
   {
-    value: "100%",
-    label: "Operación centralizada",
-    subtext: "Citas, catálogo, colaboradores, analíticas y chats unificados",
+    value: "Flujos",
+    label: "Procesos conectados",
+    subtext: "Automatizaciones con herramientas, permisos y límites definidos",
     icon: Target,
   },
   {
     value: "3 y 12",
     label: "Meses de contratación",
-    subtext: "Planes trimestrales y anuales diseñados para resultados reales",
+    subtext: "Periodos trimestrales y anuales; consulta el alcance de cada plan",
     icon: Calendar,
   },
 ]
@@ -115,19 +122,19 @@ const values = [
   {
     title: "Precisión tecnológica",
     description:
-      "Modelos de IA afinados para negocios reales: respuestas exactas, tono profesional y traspaso inmediato a un agente humano cuando es necesario.",
+      "Probamos preguntas habituales, información incompleta y casos que requieren atención humana. La IA puede equivocarse; delimitamos sus respuestas y los criterios de revisión.",
     icon: Cpu,
   },
   {
     title: "Orientación a resultados",
     description:
-      "La meta no es tener un bot; es aumentar citas efectivas, optimizar tiempos del equipo y multiplicar la retención de clientes.",
+      "Partimos de una tarea concreta y un resultado que puedas revisar: recibir solicitudes, organizar información o facilitar el seguimiento. Las mejoras se evalúan con datos de tu operación.",
     icon: TrendingUp,
   },
   {
     title: "Acompañamiento genuino",
     description:
-      "Trabajamos como aliados tecnológicos de tu empresa, garantizando que el sistema evolucione a la par del crecimiento de tu catálogo.",
+      "Revisamos contigo qué necesita cambiar cuando crecen tus servicios o tus herramientas. Los ajustes y el mantenimiento se acuerdan según el alcance contratado.",
     icon: Users,
   },
 ]
@@ -135,6 +142,7 @@ const values = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "AboutPage", "@id": `${SITE_URL}/sobre-nosotros#webpage`, url: `${SITE_URL}/sobre-nosotros`, name: "Sobre Kinexting: servicios y forma de trabajo", description: "Información sobre Kinexting, sus servicios de chatbot, desarrollo web y automatización, y el Plan gestor en preparación.", inLanguage: "es-MX", isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` } }} />
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
         <div className="container flex h-16 items-center justify-between gap-4">
@@ -233,6 +241,7 @@ export default function AboutPage() {
         </div>
       </header>
 
+      <main>
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-primary/[0.05] via-background to-background py-12 sm:py-16 md:py-24">
         <div className="container relative z-10">
@@ -245,11 +254,11 @@ export default function AboutPage() {
             </div>
 
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl text-foreground">
-              Construimos la tecnología que transforma la atención y la gestión de tu negocio
+              Qué es Kinexting y cómo ayudamos a tu negocio
             </h1>
 
             <p className="max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">
-              En Kinexting desarrollamos soluciones de inteligencia artificial aplicada y software de gestión diseñado específicamente para negocios de servicios. Resolvemos el caos de los mensajes dispersos y agendas descoordinadas, brindando una experiencia ágil para tus clientes y control total para tu equipo.
+              Kinexting desarrolla asistentes de WhatsApp con inteligencia artificial, automatizaciones de procesos y sitios web para negocios de servicios. Diseñamos cada solución a partir de tus servicios, la información que necesitan tus clientes y las herramientas que ya utilizas.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
@@ -273,11 +282,18 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-cyan-500/5 blur-3xl" />
       </section>
 
+      <section aria-labelledby="oferta-kinexting" className="container py-12 sm:py-16">
+        <h2 id="oferta-kinexting" className="text-2xl font-bold tracking-tight sm:text-3xl">Servicios actuales y próximo Plan gestor</h2>
+        <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">Puedes consultar nuestros servicios de <Link href="/chatbot-whatsapp-ia" className="underline underline-offset-4">chatbot de WhatsApp con IA</Link>, <Link href="/desarrollo-web" className="underline underline-offset-4">desarrollo web</Link> y <Link href="/automatizacion-negocios" className="underline underline-offset-4">automatización de procesos</Link>. El alcance, las integraciones y los costos se confirman en el plan o la propuesta correspondiente.</p>
+        <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">El Plan gestor es una plataforma en preparación que reunirá asistente de WhatsApp, agenda, CRM, página web con catálogo, cobros y validación de ideas. Su nombre es provisional y su precio y fecha de lanzamiento aún no están anunciados.</p>
+        <Link href="/waitlist" className="mt-5 inline-flex min-h-11 items-center gap-2 text-indigo-600 underline underline-offset-4 dark:text-cyan-400">Conocer el Plan gestor y su lista de espera <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+      </section>
+
       {/* Metrics / Key Highlights */}
       <section className="border-b border-border/60 bg-card/40 py-10 md:py-14">
         <div className="container">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat) => {
+            {highlights.map((stat) => {
               const Icon = stat.icon
               return (
                 <Card key={stat.label} className="border-border/70 bg-card/80 backdrop-blur shadow-sm">
@@ -310,17 +326,17 @@ export default function AboutPage() {
               El problema que resolvemos
             </Badge>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl text-foreground">
-              De chats sin responder y agendas desbordadas al control total de tu operación
+              De una necesidad concreta a un proyecto con alcance definido
             </h2>
             <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
-                Los negocios de servicios —desde clínicas, centros de salud y estética, hasta despachos y empresas comerciales— pierden diariamente hasta un 40% de sus potenciales clientes porque tardan horas en responder un mensaje en WhatsApp o redes sociales.
+                Una pregunta de precios que llega fuera de horario, una solicitud copiada entre herramientas o un sitio que no explica tus servicios son puntos concretos que podemos revisar contigo. Empezamos por entender el proceso y la información disponible.
               </p>
               <p>
-                Al mismo tiempo, la gestión interna suele ser un rompecabezas: citas en libretas o calendarios personales, falta de visibilidad en el rendimiento de los colaboradores y desconexión total entre las promociones que se lanzan y las ventas reales.
+                Antes de configurar una solución acordamos qué debe hacer, qué datos necesita y cuándo debe intervenir una persona. Las conexiones dependen de las herramientas, sus permisos y los límites de cada servicio.
               </p>
               <p className="font-medium text-foreground">
-                Kinexting nació para unificar ambos mundos: atención automatizada con inteligencia artificial que conversa con naturalidad en el canal favorito del cliente, vinculada en tiempo real a un CRM completo que centraliza tu operación diaria.
+                Nuestra forma de trabajar combina contenido aprobado por tu negocio, reglas explícitas y pruebas de los casos habituales. Distinguimos el alcance que puedes contratar hoy de las funciones del Plan gestor, que siguen en preparación.
               </p>
             </div>
           </div>
@@ -335,11 +351,11 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-foreground">Ecosistema Kinexting</h4>
-                    <p className="text-xs text-muted-foreground">Flujo comercial autónomo e integrado</p>
+                    <p className="text-xs text-muted-foreground">Ejemplo de flujo sujeto al alcance del proyecto</p>
                   </div>
                 </div>
                 <Badge variant="outline" className="border-emerald-500/40 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 text-xs">
-                  Activo 24/7
+                  Ejemplo ilustrativo
                 </Badge>
               </div>
 
@@ -347,24 +363,24 @@ export default function AboutPage() {
                 <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-background/60 p-3.5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-500 font-bold text-xs">1</span>
                   <div>
-                    <strong className="text-foreground">Captación Instantánea:</strong>
-                    <p className="text-muted-foreground">El cliente escribe a WhatsApp o redes. La IA responde en menos de 10 segundos, resuelve dudas con base en el catálogo y propone horarios disponibles.</p>
+                    <strong className="text-foreground">Solicitud de información:</strong>
+                    <p className="text-muted-foreground">Una persona pregunta por WhatsApp. El asistente usa la información de servicios aprobada para orientarla y solicitar los datos necesarios para continuar.</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-background/60 p-3.5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-500 font-bold text-xs">2</span>
                   <div>
-                    <strong className="text-foreground">Sincronización Inmediata con el CRM:</strong>
-                    <p className="text-muted-foreground">La cita queda reservada automáticamente en la agenda del colaborador correspondiente, evitando traslapes y enviando confirmación.</p>
+                    <strong className="text-foreground">Seguimiento y agenda:</strong>
+                    <p className="text-muted-foreground">La solicitud pasa al equipo o a la herramienta acordada. Consultar disponibilidad y confirmar una cita requiere una integración incluida y probada en el proyecto.</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-background/60 p-3.5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500 font-bold text-xs">3</span>
                   <div>
-                    <strong className="text-foreground">Analíticas y Metas Claras:</strong>
-                    <p className="text-muted-foreground">El dueño y los administradores visualizan métricas de ventas, ocupación, efectividad de promociones y progreso hacia metas fijadas.</p>
+                    <strong className="text-foreground">Revisión del proceso:</strong>
+                    <p className="text-muted-foreground">El responsable revisa solicitudes, respuestas y excepciones con los registros disponibles. Las métricas y los próximos ajustes se definen según la solución contratada.</p>
                   </div>
                 </div>
               </div>
@@ -384,7 +400,7 @@ export default function AboutPage() {
               Diseñado desde cero para la realidad operativa de tu negocio
             </h2>
             <p className="text-base text-muted-foreground">
-              Cuatro cimientos tecnológicos y de servicio que aseguran continuidad, escalabilidad y rentabilidad en cada implementación.
+              Cuatro criterios para definir cada proyecto: información clara, herramientas compatibles, pruebas y responsabilidades de mantenimiento.
             </p>
           </div>
 
@@ -492,10 +508,10 @@ export default function AboutPage() {
                 Compromiso y Transparencia Contractual
               </Badge>
               <h3 className="text-xl sm:text-2xl font-bold text-foreground md:text-3xl">
-                Contratos estructurados por 3 y 12 meses, sin sorpresas
+                Planes y condiciones que puedes revisar antes de contratar
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-                Ofrecemos planes trimestrales y anuales en pesos mexicanos (MXN) para dar certidumbre a tu presupuesto. Cada condición de cancelación, soporte y renovación está documentada en nuestras políticas oficiales para darte absoluta tranquilidad jurídica y operativa.
+                Ofrecemos planes trimestrales y anuales en pesos mexicanos (MXN). Revisa el precio, las funciones, los extras y las condiciones vigentes de cancelación, soporte y renovación antes de contratar. Los proyectos a medida se acuerdan en su propuesta.
               </p>
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-muted-foreground pt-2">
                 <Link href="/legal/terminos-de-servicio" className="text-primary hover:underline flex items-center gap-1 py-1">
@@ -518,7 +534,7 @@ export default function AboutPage() {
                   Explorar planes
                 </Button>
               </Link>
-              <Link href="mailto:hola@kinexting.com">
+              <Link href="mailto:contacto@kinexting.com">
                 <Button variant="outline" className="w-full h-11">
                   Contactar al equipo
                 </Button>
@@ -535,7 +551,7 @@ export default function AboutPage() {
             ¿Listo para llevar la atención y gestión de tu empresa al siguiente nivel?
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground md:text-lg">
-            Comienza hoy mismo con nuestra pasarela guiada o agenda una demostración con nuestro equipo técnico.
+            Consulta los planes disponibles o escríbenos para revisar qué solución se ajusta a tu proyecto.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link href="/checkout" className="w-full sm:w-auto">
@@ -551,6 +567,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-border/70 bg-card/60 py-10 text-xs text-muted-foreground">

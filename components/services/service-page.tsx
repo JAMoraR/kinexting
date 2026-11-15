@@ -6,7 +6,7 @@ import ThemeToggle from '@/components/theme-toggle'
 import StructuredData from '@/components/structured-data'
 import { services, type Service } from '@/lib/services'
 
-const site = 'https://www.kinexting.com'
+import { SITE_URL as site } from '@/lib/site'
 
 function ServiceVisual({ service }: { service: Service }) {
   const media = service.media
@@ -48,8 +48,6 @@ export default function ServicePage({ service }: { service: Service }) {
       <StructuredData data={{
         '@context': 'https://schema.org',
         '@graph': [
-          { '@type': 'Organization', '@id': `${site}/#organization`, name: 'Kinexting', url: site, logo: `${site}/logos/fullBlack.png` },
-          { '@type': 'WebSite', '@id': `${site}/#website`, url: site, name: 'Kinexting', inLanguage: 'es-MX', publisher: { '@id': `${site}/#organization` } },
           { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: service.title, description: service.description, inLanguage: 'es-MX', isPartOf: { '@id': `${site}/#website` }, mainEntity: { '@id': `${url}#service` }, breadcrumb: { '@id': `${url}#breadcrumb` } },
           { '@type': 'Service', '@id': `${url}#service`, name: service.name, serviceType: service.name, description: service.description, url, provider: { '@id': `${site}/#organization` }, mainEntityOfPage: { '@id': `${url}#webpage` } },
           { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
