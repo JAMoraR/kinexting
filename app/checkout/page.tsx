@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { loadStripe } from "@stripe/stripe-js"
+import { loadStripe } from "@stripe/stripe-js/pure"
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from "@stripe/react-stripe-js"
 import { AnimatePresence, motion } from "framer-motion"
 import {
@@ -214,15 +214,22 @@ function CheckoutContent() {
   const [serverPublishableKey, setServerPublishableKey] = useState<string>("")
 
   const activePublishableKey = (serverPublishableKey || initialPublishableKey).trim()
-  const stripePromise = useMemo(() => {
-    return activePublishableKey ? loadStripe(activePublishableKey) : null
-  }, [activePublishableKey])
 
   const isSecretLive = Boolean(clientSecret?.startsWith("cs_live_"))
   const isSecretTest = Boolean(clientSecret?.startsWith("cs_test_"))
   const isKeyLive = Boolean(activePublishableKey.startsWith("pk_live_"))
   const isKeyTest = Boolean(activePublishableKey.startsWith("pk_test_"))
   const hasModeMismatch = Boolean((isSecretLive && isKeyTest) || (isSecretTest && isKeyLive))
+
+  // Route prefetches and informational pages must not initialize the payment SDK.
+  // The pure import has no script-injection side effect; load only for a payment session.
+  const stripePromise = useMemo(() => {
+    if (!activePublishableKey || !clientSecret || hasModeMismatch) return null
+    return loadStripe(activePublishableKey).catch(() => {
+      setStripeInitError("No se pudo cargar la conexión segura de pago. Revisa tu conexión y vuelve a intentarlo.")
+      return null
+    })
+  }, [activePublishableKey, clientSecret, hasModeMismatch])
 
   // Aceptación legal y consentimiento en Paso 3 (Activación)
   const [termsAccepted, setTermsAccepted] = useState(false)

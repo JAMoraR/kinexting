@@ -57,7 +57,10 @@ class Page(HTMLParser):
 public_paths = ['', 'waitlist', 'sobre-nosotros', 'chatbot-whatsapp-ia']
 for path in public_paths:
     name = path or 'index'
-    page = Page((OUTPUT / f'{name}.html').read_text())
+    source = (OUTPUT / f'{name}.html').read_text()
+    assert 'BAILOUT_TO_CLIENT_SIDE_RENDERING' not in source, (path, 'Unexpected SSR bailout on public page')
+    assert 'https://js.stripe.com' not in source, (path, 'Payment script on informational page')
+    page = Page(source)
     expected = f'{SITE}/{path}'.rstrip('/')
     assert page.canonical == expected, (path, 'canonical', page.canonical)
     assert 'noindex' not in page.meta.get('robots', ''), (path, 'noindex')

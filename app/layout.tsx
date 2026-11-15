@@ -1,4 +1,4 @@
-import { Analytics } from "@vercel/analytics/next"
+import SiteAnalytics from "@/components/site-analytics"
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import StructuredData from '@/components/structured-data'
@@ -93,12 +93,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es-MX" suppressHydrationWarning className="scroll-smooth">
-      <Analytics />
       <body className="overflow-x-hidden antialiased selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:bg-cyan-500/20 dark:selection:text-cyan-300">
         <StructuredData data={{ '@context': 'https://schema.org', '@graph': [organizationSchema, websiteSchema] }} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}
         </ThemeProvider>
+        <SiteAnalytics />
       </body>
     </html>
   )
