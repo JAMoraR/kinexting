@@ -54,7 +54,7 @@ class Page(HTMLParser):
         return [node for schema in self.schemas for node in schema.get('@graph', [schema])]
 
 
-public_paths = ['', 'waitlist', 'sobre-nosotros', 'chatbot-whatsapp-ia', 'desarrollo-web', 'automatizacion-negocios']
+public_paths = ['', 'waitlist', 'sobre-nosotros', 'chatbot-whatsapp-ia']
 for path in public_paths:
     name = path or 'index'
     page = Page((OUTPUT / f'{name}.html').read_text())
@@ -72,10 +72,13 @@ for path in public_paths:
             for question in node['mainEntity']:
                 for value in (question['name'], question['acceptedAnswer']['text']):
                     assert ' '.join(value.split()) in visible_text, (path, 'FAQ absent from HTML', value[:70])
+    for obsolete in ['Plan Omnicanal', 'Plan Web App', 'Plan Chatbot + Web App', 'Plan Esencial', 'Solución Enterprise']:
+        assert obsolete not in visible_text, (path, 'Obsolete plan advertised', obsolete)
+    assert '/desarrollo-web' not in page.links and '/automatizacion-negocios' not in page.links, (path, 'Obsolete service link')
     if path == '':
         assert all('/' + slug in page.links for slug in public_paths[1:]), 'Missing discovery links'
-        assert 'Plan Asistente' in visible_text and 'Plan Omnicanal' in visible_text, 'No SSR plan descriptions'
-        assert 'El Plan gestor se anuncia por separado' in visible_text
+        assert 'Plan Asistente' in visible_text and 'Plan gestor' in visible_text, 'No SSR offer descriptions'
+        assert 'El Plan gestor aún no se puede contratar.' in visible_text
         assert 'https://wa.me/521234567890' not in page.links, 'Placeholder contact'
     print(f'OK /{path}: canonical, indexability, H1, entity graph, FAQ parity')
 
@@ -89,7 +92,7 @@ sitemap = ElementTree.fromstring((OUTPUT / 'sitemap.xml.body').read_text())
 locations = [element.text for element in sitemap.iter() if element.tag.endswith('}loc')]
 assert len(locations) == len(set(locations)), 'Duplicate sitemap URL'
 assert all(url.startswith(SITE + '/') for url in locations), 'Mixed canonical hosts'
-assert all('/checkout' not in url and '/admin' not in url for url in locations), 'Non-public sitemap URL'
+assert all(not any(path in url for path in ['/checkout', '/admin', '/desarrollo-web', '/automatizacion-negocios']) for url in locations), 'Non-public or obsolete sitemap URL'
 assert all(f'{SITE}/{path}' in locations for path in public_paths), 'Missing public sitemap URL'
 llms = (OUTPUT / 'llms.txt.body').read_text()
 assert llms.startswith('# Kinexting\n')

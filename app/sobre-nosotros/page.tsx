@@ -28,8 +28,8 @@ import StructuredData from "@/components/structured-data"
 import { SITE_URL } from "@/lib/site"
 import ThemeToggle from "@/components/theme-toggle"
 
-const title = "Sobre Kinexting | WhatsApp con IA, automatización y desarrollo web"
-const description = "Kinexting desarrolla asistentes de WhatsApp con IA, automatizaciones y sitios web para negocios de servicios. Conoce cómo trabajamos y el próximo Plan gestor."
+const title = "Sobre Kinexting | Plan Asistente para WhatsApp con IA y CRM"
+const description = "Conoce Kinexting y su Plan Asistente: atención en WhatsApp con IA, CRM y agenda para negocios de servicios. El Plan gestor llegará próximamente."
 
 export const metadata: Metadata = {
   title,
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
 const pillars = [
   {
     title: "Atención Conversacional con IA",
-    subtitle: "WhatsApp y Redes Sociales",
+    subtitle: "WhatsApp con el Plan Asistente",
     description:
-      "Diseñamos asistentes para responder preguntas frecuentes con información aprobada por tu negocio y reunir datos de prospectos. Los canales, la conexión con agenda y la atención humana se acuerdan según el proyecto.",
+      "El Plan Asistente incluye un agente conversacional de IA para WhatsApp. Usa información aprobada por tu negocio para orientar a tus clientes; definimos los casos que deben pasar a tu equipo.",
     icon: Bot,
     badge: "Canales con IA",
     gradient: "from-blue-500/10 via-indigo-500/10 to-transparent",
@@ -57,7 +57,7 @@ const pillars = [
     title: "Sistema CRM Todo-en-Uno",
     subtitle: "Gestión Operativa Centralizada",
     description:
-      "Revisamos cómo organizar contactos, solicitudes y seguimiento comercial. El CRM, la agenda y las conexiones necesarias se definen en el plan o propuesta que contrates.",
+      "El Plan Asistente incluye CRM sin costo por usuario para organizar citas, colaboradores, turnos, analíticas y metas. La agenda permite confirmar citas y sincronizarlas con Google Calendar.",
     icon: Layers,
     badge: "Plataforma Integral",
     gradient: "from-cyan-500/10 via-teal-500/10 to-transparent",
@@ -93,21 +93,21 @@ const highlights = [
     icon: Clock,
   },
   {
-    value: "Web",
-    label: "Presencia digital",
-    subtext: "Sitios adaptables para explicar tus servicios y facilitar el contacto",
+    value: "CRM",
+    label: "Gestión del negocio",
+    subtext: "Citas, colaboradores, analíticas y metas dentro del Plan Asistente",
     icon: Sparkles,
   },
   {
-    value: "Flujos",
-    label: "Procesos conectados",
-    subtext: "Automatizaciones con herramientas, permisos y límites definidos",
+    value: "Agenda",
+    label: "Citas organizadas",
+    subtext: "Agenda y confirmación de citas con sincronización a Google Calendar",
     icon: Target,
   },
   {
     value: "3 y 12",
     label: "Meses de contratación",
-    subtext: "Periodos trimestrales y anuales; consulta el alcance de cada plan",
+    subtext: "Suscripción trimestral o anual del Plan Asistente",
     icon: Calendar,
   },
 ]
@@ -142,7 +142,7 @@ const values = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <StructuredData data={{ "@context": "https://schema.org", "@type": "AboutPage", "@id": `${SITE_URL}/sobre-nosotros#webpage`, url: `${SITE_URL}/sobre-nosotros`, name: "Sobre Kinexting: servicios y forma de trabajo", description: "Información sobre Kinexting, sus servicios de chatbot, desarrollo web y automatización, y el Plan gestor en preparación.", inLanguage: "es-MX", isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` } }} />
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "AboutPage", "@id": `${SITE_URL}/sobre-nosotros#webpage`, url: `${SITE_URL}/sobre-nosotros`, name: title, description, inLanguage: "es-MX", isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` } }} />
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
         <div className="container flex h-16 items-center justify-between gap-4">
@@ -174,7 +174,7 @@ export default function AboutPage() {
                 CRM Todo-en-Uno
               </Link>
               <Link href="/#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
-                Planes
+                Plan Asistente
               </Link>
               <Link href="/#faq" className="text-muted-foreground hover:text-foreground transition-colors">
                 FAQ
@@ -218,7 +218,7 @@ export default function AboutPage() {
                       CRM Todo-en-Uno
                     </Link>
                     <Link href="/#pricing" className="flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted/70">
-                      Planes
+                      Plan Asistente
                     </Link>
                     <Link href="/#faq" className="flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted/70">
                       FAQ
@@ -258,13 +258,13 @@ export default function AboutPage() {
             </h1>
 
             <p className="max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">
-              Kinexting desarrolla asistentes de WhatsApp con inteligencia artificial, automatizaciones de procesos y sitios web para negocios de servicios. Diseñamos cada solución a partir de tus servicios, la información que necesitan tus clientes y las herramientas que ya utilizas.
+              Kinexting ofrece el Plan Asistente para negocios de servicios: atención en WhatsApp con inteligencia artificial, CRM y agenda de citas. La información de tu negocio guía la configuración del asistente y el seguimiento de las solicitudes de tus clientes.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <Link href="/#pricing" className="w-full sm:w-auto">
                 <Button className="w-full sm:w-auto h-11 bg-indigo-600 hover:bg-indigo-700 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 font-semibold gap-2">
-                  Ver nuestros planes
+                  Conocer el Plan Asistente
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
@@ -283,8 +283,8 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="oferta-kinexting" className="container py-12 sm:py-16">
-        <h2 id="oferta-kinexting" className="text-2xl font-bold tracking-tight sm:text-3xl">Servicios actuales y próximo Plan gestor</h2>
-        <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">Puedes consultar nuestros servicios de <Link href="/chatbot-whatsapp-ia" className="underline underline-offset-4">chatbot de WhatsApp con IA</Link>, <Link href="/desarrollo-web" className="underline underline-offset-4">desarrollo web</Link> y <Link href="/automatizacion-negocios" className="underline underline-offset-4">automatización de procesos</Link>. El alcance, las integraciones y los costos se confirman en el plan o la propuesta correspondiente.</p>
+        <h2 id="oferta-kinexting" className="text-2xl font-bold tracking-tight sm:text-3xl">Plan Asistente disponible y Plan gestor próximamente</h2>
+        <p className="mt-5 max-w-3xl leading-relaxed text-muted-foreground">Nuestra oferta actual es el <Link href="/#pricing" className="underline underline-offset-4">Plan Asistente</Link>: un agente de IA para WhatsApp, CRM, agenda y confirmación de citas, gestión de colaboradores, analíticas y metas. Puedes consultar las funciones y condiciones de su suscripción trimestral o anual antes de contratar.</p>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">El Plan gestor es una plataforma en preparación que reunirá asistente de WhatsApp, agenda, CRM, página web con catálogo, cobros y validación de ideas. Su nombre es provisional y su precio y fecha de lanzamiento aún no están anunciados.</p>
         <Link href="/waitlist" className="mt-5 inline-flex min-h-11 items-center gap-2 text-indigo-600 underline underline-offset-4 dark:text-cyan-400">Conocer el Plan gestor y su lista de espera <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </section>
@@ -326,14 +326,14 @@ export default function AboutPage() {
               El problema que resolvemos
             </Badge>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl text-foreground">
-              De una necesidad concreta a un proyecto con alcance definido
+              Atención en WhatsApp y gestión de citas con el Plan Asistente
             </h2>
             <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
-                Una pregunta de precios que llega fuera de horario, una solicitud copiada entre herramientas o un sitio que no explica tus servicios son puntos concretos que podemos revisar contigo. Empezamos por entender el proceso y la información disponible.
+                Una pregunta que llega fuera de horario o una solicitud de cita que se pierde entre mensajes son situaciones que el Plan Asistente ayuda a atender. Reúne atención en WhatsApp con IA y gestión en un CRM para que tu equipo pueda dar seguimiento.
               </p>
               <p>
-                Antes de configurar una solución acordamos qué debe hacer, qué datos necesita y cuándo debe intervenir una persona. Las conexiones dependen de las herramientas, sus permisos y los límites de cada servicio.
+                Antes de configurar el asistente revisamos la información de tu negocio, los datos necesarios y cuándo debe intervenir una persona. También comprobamos los requisitos de conexión de WhatsApp y la configuración de la agenda.
               </p>
               <p className="font-medium text-foreground">
                 Nuestra forma de trabajar combina contenido aprobado por tu negocio, reglas explícitas y pruebas de los casos habituales. Distinguimos el alcance que puedes contratar hoy de las funciones del Plan gestor, que siguen en preparación.
@@ -351,7 +351,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-foreground">Ecosistema Kinexting</h4>
-                    <p className="text-xs text-muted-foreground">Ejemplo de flujo sujeto al alcance del proyecto</p>
+                    <p className="text-xs text-muted-foreground">Ejemplo de atención con el Plan Asistente</p>
                   </div>
                 </div>
                 <Badge variant="outline" className="border-emerald-500/40 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 text-xs">
@@ -372,7 +372,7 @@ export default function AboutPage() {
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-500 font-bold text-xs">2</span>
                   <div>
                     <strong className="text-foreground">Seguimiento y agenda:</strong>
-                    <p className="text-muted-foreground">La solicitud pasa al equipo o a la herramienta acordada. Consultar disponibilidad y confirmar una cita requiere una integración incluida y probada en el proyecto.</p>
+                    <p className="text-muted-foreground">El Plan Asistente permite agendar y confirmar citas, con sincronización bidireccional a Google Calendar. La configuración de horarios y responsables se revisa antes de utilizarlo.</p>
                   </div>
                 </div>
 
@@ -400,7 +400,7 @@ export default function AboutPage() {
               Diseñado desde cero para la realidad operativa de tu negocio
             </h2>
             <p className="text-base text-muted-foreground">
-              Cuatro criterios para definir cada proyecto: información clara, herramientas compatibles, pruebas y responsabilidades de mantenimiento.
+              Cuatro criterios para configurar el Plan Asistente: información clara, conexión de WhatsApp, pruebas y responsabilidades de mantenimiento.
             </p>
           </div>
 
@@ -458,7 +458,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-foreground">Nuestra Visión</h3>
               <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-                Convertirnos en el estándar tecnológico de referencia en el mundo hispanohablante para la automatización comercial omnicanal y gestión operativa B2B, reconocidos por la calidad de nuestros agentes de IA, la estabilidad de la plataforma y la cercanía de nuestro soporte.
+                Facilitar que los negocios de servicios organicen su atención y su operación con herramientas comprensibles. El Plan Asistente es nuestra oferta actual y el Plan gestor es el siguiente producto en preparación.
               </p>
             </div>
           </Card>
@@ -508,10 +508,10 @@ export default function AboutPage() {
                 Compromiso y Transparencia Contractual
               </Badge>
               <h3 className="text-xl sm:text-2xl font-bold text-foreground md:text-3xl">
-                Planes y condiciones que puedes revisar antes de contratar
+                Condiciones del Plan Asistente que puedes revisar antes de contratar
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-                Ofrecemos planes trimestrales y anuales en pesos mexicanos (MXN). Revisa el precio, las funciones, los extras y las condiciones vigentes de cancelación, soporte y renovación antes de contratar. Los proyectos a medida se acuerdan en su propuesta.
+                El Plan Asistente se contrata con suscripción trimestral o anual en pesos mexicanos (MXN). Revisa el precio, las funciones y las condiciones vigentes de cancelación, soporte y renovación antes de contratar.
               </p>
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-muted-foreground pt-2">
                 <Link href="/legal/terminos-de-servicio" className="text-primary hover:underline flex items-center gap-1 py-1">
@@ -531,7 +531,7 @@ export default function AboutPage() {
             <div className="flex flex-col gap-3 justify-center">
               <Link href="/#pricing">
                 <Button className="w-full h-11 bg-indigo-600 hover:bg-indigo-700 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 font-semibold">
-                  Explorar planes
+                  Consultar el Plan Asistente
                 </Button>
               </Link>
               <Link href="mailto:contacto@kinexting.com">
@@ -551,7 +551,7 @@ export default function AboutPage() {
             ¿Listo para llevar la atención y gestión de tu empresa al siguiente nivel?
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground md:text-lg">
-            Consulta los planes disponibles o escríbenos para revisar qué solución se ajusta a tu proyecto.
+            Consulta el Plan Asistente o escríbenos para revisar cómo se ajusta a la atención de tu negocio.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link href="/checkout" className="w-full sm:w-auto">
@@ -597,7 +597,7 @@ export default function AboutPage() {
               Inicio
             </Link>
             <Link href="/#pricing" className="hover:text-foreground transition-colors">
-              Planes
+              Plan Asistente
             </Link>
             <Link href="/legal/terminos-de-servicio" className="hover:text-foreground transition-colors">
               Términos de servicio

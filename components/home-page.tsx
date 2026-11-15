@@ -46,7 +46,7 @@ import FaqAccordion from "@/components/faq-accordion"
 import Squares from '@/components/ui/reactbites/Backgrounds/Squares/Squares';
 import { useIsMobile } from "@/hooks/use-mobile"
 import ThemeToggle from "@/components/theme-toggle"
-import { COMPANY_NAME, buildPlanLink, mapCatalogPlansToPlans, PLAN_CATEGORY, type Plan, type PlanId, type PricingCatalogResponse } from "@/lib/plans"
+import { COMPANY_NAME, MASTER_PLANS, buildPlanLink, mapCatalogPlansToPlans, PLAN_CATEGORY, type Plan, type PlanId, type PricingCatalogResponse } from "@/lib/plans"
 import Image from "next/image"
 
 export default function Home({ overview }: { overview: React.ReactNode }) {
@@ -98,7 +98,6 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
   const isFooterInView = useInView(footerRef, { once: true, margin: "-120px" })
 
   const [billingCycle, setBillingCycle] = useState<"quarterly" | "annual">("quarterly")
-  const [planType, setPlanType] = useState<"chatbot" | "all">("all")
   const [plans, setPlans] = useState<Plan[]>([])
   const [isPricingLoading, setIsPricingLoading] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -142,15 +141,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
     }
   }, [])
 
-  const filteredPlans = plans.filter((plan) => {
-    if (planType === "all") return true
-    const category = plan.category || PLAN_CATEGORY[plan.id as PlanId] || "chatbot"
-    return category === "chatbot" || category === "both"
-  }).sort((a, b) => {
-    const currentPriceA = billingCycle === "quarterly" ? (a.price?.quarterly ?? 0) : (a.price?.annual ?? 0)
-    const currentPriceB = billingCycle === "quarterly" ? (b.price?.quarterly ?? 0) : (b.price?.annual ?? 0)
-    return currentPriceA - currentPriceB
-  })
+  const filteredPlans = plans
 
   const getPricingGridClass = (count: number) => {
     if (count <= 1) return "grid-cols-1 max-w-md"
@@ -174,21 +165,6 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
       e.preventDefault();
       scrollToSection(heroRef);
     }
-  };
-
-  const handleServiceClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    type: "chatbot" | "all",
-    cycle?: "quarterly" | "annual"
-  ) => {
-    e.preventDefault();
-
-    setPlanType(type);
-    if (cycle) {
-      setBillingCycle(cycle);
-    }
-
-    scrollToSection(pricingRef);
   };
 
   // Variantes para animaciones con curva exponencial fuerte (--ease-out)
@@ -250,104 +226,6 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
     viewport: { once: true, amount: mobile ? 0.1 : 0.3 },
   })
 
-  const comparisonPlans = ["Plan Esencial (Nivel 1)", "Plan Omnicanal (Nivel 2)", "Solución Enterprise"] as const
-
-  const comparisonRows = [
-    {
-      category: "CANALES DE ATENCIÓN CON IA",
-      rows: [
-        {
-          label: "WhatsApp",
-          values: [true, true, true],
-        },
-        {
-          label: "Chatbot Web (Integrable con Webhook en web existente)",
-          values: [false, true, true],
-        },
-        {
-          label: "Instagram DMs y Comentarios",
-          values: [false, true, true],
-        },
-        {
-          label: "Facebook Messenger",
-          values: [false, true, true],
-        },
-        {
-          label: "Mensajería Directa en TikTok",
-          values: [false, true, true],
-        },
-        {
-          label: "Bandeja Unificada de Conversaciones",
-          values: ["Solo WhatsApp", "Todas las Redes + Web", "A Medida"],
-        },
-      ],
-    },
-    {
-      category: "SISTEMA CRM INTEGRADO (SIN COSTO POR USUARIO)",
-      rows: [
-        {
-          label: "Gestión y Agenda de Citas 24/7",
-          values: [true, true, true],
-        },
-        {
-          label: "Sincronización Bidireccional con Calendario",
-          values: [true, true, true],
-        },
-        {
-          label: "Recordatorios Preventivos de Citas por WhatsApp",
-          values: [true, true, true],
-        },
-        {
-          label: "Catálogo Digital de Servicios y Productos",
-          values: [true, true, true],
-        },
-        {
-          label: "Módulo de Promociones, Campañas y Cupones",
-          values: [true, true, true],
-        },
-        {
-          label: "Gestión de Empleados, Turnos y Permisos",
-          values: [true, true, true],
-        },
-        {
-          label: "Analíticas en Tiempo Real y Tiempos de Respuesta",
-          values: [true, true, true],
-        },
-        {
-          label: "Metas y Objetivos (Semanales, Mensuales, Anuales, Indeterminadas)",
-          values: [true, true, true],
-        },
-      ],
-    },
-    {
-      category: "SOPORTE Y PUESTA EN MARCHA",
-      rows: [
-        {
-          label: "Puesta en Marcha y Entrenamiento Inicial",
-          values: ["Guiada", "Prioritaria", "Arquitecto Dedicado"],
-        },
-        {
-          label: "Soporte Técnico",
-          values: ["24/7 Estándar", "24/7 Prioritario", "SLA Dedicado 24/7"],
-        },
-        {
-          label: "Usuarios y Colaboradores en CRM",
-          values: ["Ilimitados", "Ilimitados", "Ilimitados"],
-        },
-      ],
-    },
-  ] as const
-
-  const renderComparisonCell = (value: boolean | string) => {
-    if (value === true) {
-      return <CheckIcon className="mx-auto h-5 w-5 text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.25)]" aria-hidden="true" />
-    }
-    if (typeof value === "string") {
-      return <span className="text-sm font-medium text-slate-400/80">{value}</span>
-    }
-
-    return <X className="mx-auto h-5 w-5 text-slate-500" aria-hidden="true" />
-  }
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden">
@@ -537,7 +415,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                       { label: "Beneficios", ref: servicesRef, href: "#services" },
                       { label: "CRM Todo-en-Uno", ref: crmRef, href: "#crm" },
                       { label: "Planes y Precios", ref: pricingRef, href: "#pricing" },
-                      { label: "Comparación de Niveles", ref: comparisonRef, href: "#comparison" },
+                      { label: "Qué incluye el Asistente", ref: comparisonRef, href: "#comparison" },
                       { label: "Preguntas Frecuentes", ref: faqRef, href: "#faq" },
                       { label: "Contacto", ref: contactRef, href: "#contact" },
                     ].map((item) => (
@@ -624,7 +502,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                   transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT_EXPO }}
                   className="max-w-[600px] text-sm sm:text-base text-white/90 md:text-xl leading-relaxed"
                 >
-                  Automatiza tu atención en WhatsApp y Redes Sociales con Inteligencia Artificial. Centraliza citas, catálogo, empleados, analíticas y metas en una plataforma diseñada para hacer crecer tu facturación.
+                  Automatiza tu atención en WhatsApp con el Plan Asistente. Centraliza citas, catálogo, empleados, analíticas y metas en una plataforma diseñada para hacer crecer tu facturación.
                 </motion.p>
                 <motion.div
                   initial={{ opacity: 1, y: 20 }}
@@ -673,10 +551,10 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                         <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-yellow-500" />
                         <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-green-500" />
                       </div>
-                      <span className="truncate text-[11px] font-medium text-white/70">Atención Multicanal con IA</span>
+                      <span className="truncate text-[11px] font-medium text-white/70">Plan Asistente · WhatsApp con IA</span>
                     </div>
                     <span className="shrink-0 rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-                      WhatsApp + Redes
+                      WhatsApp
                     </span>
                   </div>
 
@@ -1180,7 +1058,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                       Bandeja Unificada
                     </span>
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      Omnicanal
+                      WhatsApp
                     </span>
                   </div>
 
@@ -1188,7 +1066,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                     Todos tus chats en una sola bandeja
                   </h3>
                   <p className="mt-2 text-sm text-slate-300">
-                    Centraliza mensajes de WhatsApp, Instagram, TikTok, Facebook y Chatbot Web. Tu equipo atiende sin saltar de app en app ni perder prospectos.
+                    Organiza las conversaciones de WhatsApp y su seguimiento desde el CRM incluido en el Plan Asistente.
                   </p>
                 </div>
 
@@ -1196,26 +1074,26 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                 <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5 sm:p-4">
                   <div className="flex flex-wrap gap-1.5 border-b border-slate-800 pb-3 text-xs">
                     <span className="rounded-lg bg-cyan-500/20 px-2.5 py-1 font-bold text-cyan-300 border border-cyan-500/30">
-                      Todos (29)
+                      Conversaciones (16)
                     </span>
                     <span className="rounded-lg bg-white/5 px-2.5 py-1 text-slate-400">
                       WhatsApp (16)
                     </span>
                     <span className="rounded-lg bg-white/5 px-2.5 py-1 text-slate-400">
-                      Instagram (8)
+                      Pendientes (8)
                     </span>
                     <span className="rounded-lg bg-white/5 px-2.5 py-1 text-slate-400">
-                      TikTok (3)
+                      En seguimiento (3)
                     </span>
                     <span className="rounded-lg bg-white/5 px-2.5 py-1 text-slate-400">
-                      Web (2)
+                      Resueltas (5)
                     </span>
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/5 p-3 text-xs">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-tr from-pink-500 to-indigo-500 flex items-center justify-center font-bold text-white text-[11px]">
-                        IG
+                        WA
                       </div>
                       <div className="min-w-0">
                         <p className="font-bold text-white truncate">@andrea.castillo</p>
@@ -1482,7 +1360,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                 animate={isPricingHeaderInView ? "visible" : "hidden"}
                 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-slate-900 dark:text-white"
               >
-                Planes y <span className="text-indigo-600 dark:text-cyan-400">Precios Transparentes</span>
+                Plan Asistente y <span className="text-indigo-600 dark:text-cyan-400">Precios Transparentes</span>
               </motion.h2>
               <motion.p
                 variants={fadeInUpVariants}
@@ -1491,7 +1369,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                 transition={{ delay: 0.15 }}
                 className="mt-3 text-base text-slate-600 dark:text-slate-300"
               >
-                Elige el plan ideal para tu negocio. Facturación flexible trimestral o anual con 13% de ahorro. Todos los planes incluyen el Sistema CRM y puesta en marcha guiada.
+                El Plan Asistente es el único plan disponible actualmente. Puedes contratarlo por trimestre o por año. El Plan gestor está en preparación.
               </motion.p>
             </div>
 
@@ -1512,8 +1390,8 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
 
               <TabsContent value={billingCycle} className="space-y-8">
                 {isPricingLoading ? (
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto">
-                    {[0, 1, 2, 3].map((index) => (
+                  <div className="grid gap-6 grid-cols-1 max-w-md mx-auto">
+                    {[0].map((index) => (
                       <Card key={index} className="h-full">
                         <CardHeader className="space-y-3">
                           <Skeleton className="h-6 w-24" />
@@ -1573,39 +1451,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                       })}
                     </div>
 
-                    {/* Tarjeta Requerimientos Especiales / Enterprise */}
-                    <motion.div
-                      initial={{ opacity: 1, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                      className="mx-auto max-w-4xl rounded-2xl border border-slate-200/80 bg-slate-50 p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/50"
-                    >
-                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-                        <div className="space-y-1">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">
-                            Requerimientos Especiales
-                          </span>
-                          <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                            ¿Necesitas arquitectura personalizada, múltiples sucursales o integración a ERP dedicado?
-                          </h4>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
-                            Diseñamos soluciones personalizadas con SLA corporativo y gerente de cuenta técnico.
-                          </p>
-                        </div>
-                        <a
-                          href="mailto:contacto@kinexting.com?subject=Consulta%20sobre%20un%20plan%20a%20medida"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full sm:w-auto shrink-0"
-                        >
-                          <Button variant="outline" className="w-full sm:w-auto h-11 sm:h-10 border-indigo-600/40 hover:bg-indigo-50 dark:hover:bg-slate-800">
-                            Cotizar por WhatsApp
-                            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-                          </Button>
-                        </a>
-                      </div>
-                    </motion.div>
+                    <p className="text-center text-sm text-muted-foreground">¿Te interesa el próximo Plan gestor? <Link href="/waitlist" className="underline underline-offset-4">Únete a su lista de espera.</Link> Todavía no está disponible para contratar.</p>
                   </>
                 )}
               </TabsContent>
@@ -1613,121 +1459,8 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
           </div>
         </section>
 
-        {/* Comparison Section */}
-        <section id="comparison" ref={comparisonRef} className="bg-[#080d18] py-14 sm:py-16 md:py-24">
-          <div className="container">
-            <div className="text-center mb-10 sm:mb-12" ref={comparisonHeaderRef}>
-              <motion.h2
-                variants={fadeInUpVariants}
-                initial="hidden"
-                animate={isComparisonHeaderInView ? "visible" : "hidden"}
-                className="text-3xl font-bold tracking-tighter text-white sm:text-4xl md:text-5xl"
-              >
-                Comparación de <span className="text-cyan-400">Niveles</span>
-              </motion.h2>
-              <motion.p
-                variants={fadeInUpVariants}
-                initial="hidden"
-                animate={isComparisonHeaderInView ? "visible" : "hidden"}
-                transition={{ delay: 0.12 }}
-                className="mx-auto mt-3 sm:mt-4 max-w-[700px] text-sm sm:text-base text-slate-300"
-              >
-                Compara las capacidades de cada nivel para elegir la solución perfecta para tu negocio.
-              </motion.p>
-            </div>
-
-            {/* Mobile Card Comparison View (md:hidden) — zero horizontal scroll */}
-            <div className="space-y-6 md:hidden" ref={comparisonTableRef}>
-              {comparisonRows.map((category) => (
-                <div
-                  key={category.category}
-                  className="overflow-hidden rounded-2xl border border-slate-700/60 bg-[#11182b] shadow-lg"
-                >
-                  <div className="border-b border-slate-700/60 bg-slate-900/80 px-4 py-3 text-xs font-bold tracking-wider text-cyan-400 uppercase">
-                    {category.category}
-                  </div>
-                  <div className="divide-y divide-slate-800/80">
-                    {category.rows.map((row) => (
-                      <div key={row.label} className="p-4 space-y-2.5">
-                        <p className="text-sm font-semibold text-white">{row.label}</p>
-                        <div className="grid grid-cols-3 gap-2">
-                          {row.values.map((value, idx) => (
-                            <div
-                              key={`${row.label}-${comparisonPlans[idx]}`}
-                              className={`flex flex-col items-center justify-center rounded-xl border px-2 py-2 text-center ${
-                                idx === 1
-                                  ? "border-cyan-500/35 bg-cyan-500/10"
-                                  : "border-slate-800 bg-slate-900/70"
-                              }`}
-                            >
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                                {idx === 0 ? "Esencial" : idx === 1 ? "Omnicanal" : "Enterprise"}
-                              </span>
-                              <div className="text-xs">{renderComparisonCell(value)}</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Desktop Full Comparison Table (hidden md:block) */}
-            <motion.div
-              initial={{ opacity: 1, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-              className="hidden md:block overflow-x-auto rounded-[22px] border border-slate-600/40 bg-[#11182b] p-2 shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
-            >
-              <table className="min-w-[760px] w-full border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-500/30">
-                    <th className="px-5 py-5 text-left text-[15px] font-semibold text-slate-100">
-                      Característica
-                    </th>
-                    {comparisonPlans.map((plan) => (
-                      <th key={plan} className="px-5 py-5 text-center text-[15px] font-semibold text-slate-100">
-                        {plan}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonRows.flatMap((category) => [
-                    <tr key={category.category}>
-                      <td
-                        colSpan={4}
-                        className="border-b border-slate-500/20 px-5 py-4 text-[13px] font-bold tracking-wider text-cyan-400 uppercase"
-                      >
-                        {category.category}
-                      </td>
-                    </tr>,
-                    ...category.rows.map((row, rowIndex) => (
-                      <tr
-                        key={row.label}
-                        className={rowIndex % 2 === 0 ? "bg-white/[0.015]" : "bg-transparent"}
-                      >
-                        <td className="border-b border-slate-500/20 px-5 py-5 text-[15px] font-medium text-slate-100">
-                          {row.label}
-                        </td>
-                        {row.values.map((value, valueIndex) => (
-                          <td
-                            key={`${row.label}-${comparisonPlans[valueIndex]}`}
-                            className="border-b border-slate-500/20 px-5 py-5 text-center"
-                          >
-                            {renderComparisonCell(value)}
-                          </td>
-                        ))}
-                      </tr>
-                    )),
-                  ])}
-                </tbody>
-              </table>
-            </motion.div>
-          </div>
+        <section id="comparison" ref={comparisonRef} className="bg-[#080d18] py-14 text-white sm:py-20">
+          <div className="container"><h2 className="text-3xl font-bold tracking-tight">Qué incluye el Plan Asistente</h2><p className="mt-4 max-w-3xl text-slate-300">Este es el plan que puedes contratar actualmente. El Plan gestor se presenta por separado como próximo lanzamiento.</p><ul className="mt-8 grid gap-4 sm:grid-cols-2">{MASTER_PLANS.asistente.features.map(feature => <li key={feature} className="flex items-start gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><span>{feature}</span></li>)}</ul><Link href="/#pricing" className="mt-8 inline-block text-cyan-400 underline underline-offset-4">Ver precio del Plan Asistente</Link></div>
         </section>
 
         <section aria-labelledby="plan-gestor" className="container py-16 sm:py-20">
@@ -2033,7 +1766,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                 <span className="text-xl font-bold">{COMPANY_NAME}</span>
               </div>
               <p className="text-sm text-slate-400 mb-5 max-w-sm">
-                Soluciones digitales y automatización para negocios locales, profesionales y empresas. Optimiza tu operación, escala tus ventas y cuenta con soporte técnico especializado siempre que lo necesites.
+                Plan Asistente para WhatsApp con IA y CRM. Próximamente, Plan gestor: conoce las funciones previstas y únete a su lista de espera.
               </p>
               <a href="mailto:contacto@kinexting.com" className="text-sm text-slate-300 underline underline-offset-4">contacto@kinexting.com</a>
             </motion.div>
@@ -2045,48 +1778,8 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
               transition={getFooterSideMotion("right", 0.1, isMobile).transition}
               viewport={getFooterSideMotion("right", 0.1, isMobile).viewport}
             >
-              <h3 className="font-bold mb-3 sm:mb-4">Servicios</h3>
-              <ul className="space-y-1.5 text-sm">
-                <li><Link href="/chatbot-whatsapp-ia" className="inline-block py-1 text-slate-400 hover:text-white transition-colors">Chatbot de WhatsApp con IA</Link></li>
-                <li><Link href="/desarrollo-web" className="inline-block py-1 text-slate-400 hover:text-white transition-colors">Desarrollo web</Link></li>
-                <li><Link href="/automatizacion-negocios" className="inline-block py-1 text-slate-400 hover:text-white transition-colors">Automatización de negocios</Link></li>
-                <li>
-                  <a
-                    href="#pricing"
-                    onClick={(e) => handleServiceClick(e, "all")}
-                    className="inline-block py-1 text-slate-400 hover:text-white transition-colors"
-                  >
-                    Todos nuestros servicios
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#pricing"
-                    onClick={(e) => handleServiceClick(e, "chatbot")}
-                    className="inline-block py-1 text-slate-400 hover:text-white transition-colors"
-                  >
-                    Chatbots Inteligentes
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#pricing"
-                    onClick={(e) => handleServiceClick(e, "all", "quarterly")}
-                    className="inline-block py-1 text-slate-400 hover:text-white transition-colors"
-                  >
-                    Plan Trimestral
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#pricing"
-                    onClick={(e) => handleServiceClick(e, "all", "annual")}
-                    className="inline-block py-1 text-slate-400 hover:text-white transition-colors"
-                  >
-                    Plan Anual
-                  </a>
-                </li>
-              </ul>
+              <h3 className="font-bold mb-3 sm:mb-4">Nuestros planes</h3>
+              <ul className="space-y-2 text-sm"><li><Link href="/chatbot-whatsapp-ia" className="inline-block py-1 text-slate-400 hover:text-white">Plan Asistente · Disponible</Link></li><li><Link href="/#pricing" className="inline-block py-1 text-slate-400 hover:text-white">Precio del Plan Asistente</Link></li><li><Link href="/waitlist" className="inline-block py-1 text-slate-400 hover:text-white">Plan gestor · Próximamente</Link></li></ul>
             </motion.div>
 
             {/* BLOQUE DERECHO - COLUMNA 2: Empresa */}

@@ -4,14 +4,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
   title: 'Checkout | Kinexting',
   description:
-    'Contrata tu plan de hosting, web o chatbot en Kinexting de forma segura y personaliza los extras para tu negocio.',
+    'Contrata el Plan Asistente de Kinexting para WhatsApp con IA y CRM. El Plan gestor todavía no está disponible para contratar.',
   alternates: {
     canonical: '/checkout',
   },
   openGraph: {
     title: 'Checkout | Kinexting',
     description:
-      'Contrata tu plan de hosting, web o chatbot en Kinexting de forma segura y personaliza los extras para tu negocio.',
+      'Contrata el Plan Asistente de Kinexting para WhatsApp con IA y CRM. El Plan gestor todavía no está disponible para contratar.',
     url: 'https://www.kinexting.com/checkout',
     siteName: 'Kinexting',
     locale: 'es_MX',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Checkout | Kinexting',
     description:
-      'Contrata tu plan de hosting, web o chatbot en Kinexting de forma segura y personaliza los extras para tu negocio.',
+      'Contrata el Plan Asistente de Kinexting para WhatsApp con IA y CRM. El Plan gestor todavía no está disponible para contratar.',
   },
 }
 

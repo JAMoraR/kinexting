@@ -18,11 +18,11 @@ import {
 import {
   MASTER_EXTRAS,
   MASTER_PLANS,
+  isPublicPlanId,
   type BillingCycle,
   type PlanId,
 } from "@/lib/plans"
 
-const VALID_PLAN_IDS = new Set(["asistente", "recepcionista", "soporte-tecnico", "a-medida"])
 const VALID_DOMAIN_OPTIONS = new Set(["domain-1", "domain-2"])
 const MAX_EXTRA_IDS = 10
 const RATE_LIMIT_WINDOW_MS = 60_000
@@ -138,7 +138,7 @@ export async function POST(request: Request) {
     const idempotencyHeader = cleanText(request.headers.get("x-idempotency-key"), 80)
 
     // Validaciones de negocio
-    if (!planId || !VALID_PLAN_IDS.has(planId)) {
+    if (!planId || !isPublicPlanId(planId)) {
       return NextResponse.json({ error: "El plan seleccionado no es válido" }, { status: 400 })
     }
 

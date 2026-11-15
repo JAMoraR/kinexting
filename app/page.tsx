@@ -12,7 +12,7 @@ export default function Home() {
     <StructuredData data={{
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: 'WhatsApp con IA, CRM y páginas web | Kinexting', description: 'Chatbots de WhatsApp con IA, desarrollo web y automatización para negocios de servicios. Conoce también el Plan gestor en preparación.', isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#organization` }, inLanguage: 'es-MX' },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: 'Plan Asistente: WhatsApp con IA y CRM | Kinexting', description: 'Plan Asistente de Kinexting para WhatsApp con IA y CRM. Plan gestor en preparación: consulta las funciones previstas y la lista de espera.', isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#organization` }, inLanguage: 'es-MX' },
         { '@type': 'FAQPage', '@id': `${SITE_URL}/#faq`, isPartOf: { '@id': `${SITE_URL}/#webpage` }, mainEntity: homeFaqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
       ],
     }} />

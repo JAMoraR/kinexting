@@ -14,11 +14,11 @@ import {
 import {
   MASTER_EXTRAS,
   MASTER_PLANS,
+  isPublicPlanId,
   type BillingCycle,
   type PlanId,
 } from "@/lib/plans"
 
-const VALID_PLAN_IDS = new Set(["asistente", "recepcionista", "soporte-tecnico", "a-medida"])
 const VALID_DOMAIN_OPTIONS = new Set(["domain-1", "domain-2"])
 const DOMAIN_REGEX = /^(?!-)(?:[a-z0-9-]{1,63}\.)+[a-z]{2,}$/i
 
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const selectedDomain = cleanText(payload.selectedDomain, 40)
     const newDomain = cleanDomain(payload.newDomain)
 
-    if (!planId || !VALID_PLAN_IDS.has(planId)) {
+    if (!planId || !isPublicPlanId(planId)) {
       return NextResponse.json({ error: "Plan inválido" }, { status: 400 })
     }
 

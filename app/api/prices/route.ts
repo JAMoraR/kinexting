@@ -10,6 +10,7 @@ import {
 import {
   MASTER_EXTRAS,
   MASTER_PLANS,
+  PUBLIC_PLAN_IDS,
   type CatalogExtra,
   type CatalogPlan,
   type PlanId,
@@ -63,6 +64,7 @@ export async function GET() {
       .from("plans")
       .select("*")
       .eq("is_active", true)
+      .in("id", [...PUBLIC_PLAN_IDS])
       .order("price_quarterly_mxn", { ascending: true })
 
     // Determinar qué planes están activos (por defecto Plan Asistente)

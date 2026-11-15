@@ -7,6 +7,12 @@ export const buildWhatsAppLink = () =>
 
 export type PlanId = "asistente" | "recepcionista" | "soporte-tecnico" | "a-medida"
 
+// Historical definitions remain available to administration and existing records.
+// Only these plans can be advertised or purchased through the public site.
+export const PUBLIC_PLAN_IDS: readonly PlanId[] = ['asistente']
+export const isPublicPlanId = (value: unknown): value is PlanId =>
+  typeof value === 'string' && PUBLIC_PLAN_IDS.includes(value as PlanId)
+
 export type PlanCategory = "chatbot" | "both"
 
 export type BillingCycle = "quarterly" | "annual"
@@ -338,7 +344,7 @@ export const mapCatalogPlanToPlan = (catalogPlan: CatalogPlan): Plan => {
 export const mapCatalogPlansToPlans = (catalogPlans?: CatalogPlan[]): Plan[] => {
   if (Array.isArray(catalogPlans) && catalogPlans.length > 0) {
     return catalogPlans
-      .filter((cp) => Boolean(cp && cp.id))
+      .filter((cp) => cp && isPublicPlanId(cp.id))
       .map((cp) => mapCatalogPlanToPlan(cp))
   }
 

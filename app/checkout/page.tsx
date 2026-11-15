@@ -38,6 +38,7 @@ import { cn } from "@/lib/utils"
 import ThemeToggle from "@/components/theme-toggle"
 import {
   COMPANY_NAME,
+  isPublicPlanId,
   buildWhatsAppLink,
   mapCatalogPlansToPlans,
   PLAN_CATEGORY,
@@ -111,16 +112,8 @@ const TEAM_SIZES = [
   "Más de 50 colaboradores",
 ]
 
-const PLAN_LABELS: Record<string, string> = {
-  asistente: "Plan Esencial (WhatsApp + CRM)",
-  recepcionista: "Plan Omnicanal (WhatsApp + Redes Sociales + Webhook + CRM)",
-  "soporte-tecnico": "Plan Soporte Avanzado",
-  "a-medida": "Solución Enterprise",
-}
-
-const PLAN_IDS: PlanId[] = ["asistente", "recepcionista", "soporte-tecnico", "a-medida"]
-
-const isPlanId = (value: string | null): value is PlanId => Boolean(value && PLAN_IDS.includes(value as PlanId))
+const PLAN_LABELS: Record<string, string> = { asistente: "Plan Asistente (WhatsApp + CRM)" }
+const isPlanId = isPublicPlanId
 
 const formatCurrency = (amount: number, currency = "MXN") => {
   return new Intl.NumberFormat("es-MX", {
@@ -175,7 +168,7 @@ function CheckoutContent() {
   const [completedSteps, setCompletedSteps] = useState<Set<CheckoutStep>>(new Set())
 
   const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(
-    isPlanId(planParam) ? planParam : "recepcionista"
+    isPlanId(planParam) ? planParam : "asistente"
   )
   const [billingPeriod, setBillingPeriod] = useState<BillingCycle>(
     billingParam === "annual" ? "annual" : "quarterly"
@@ -624,10 +617,10 @@ function CheckoutContent() {
                     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                          1. Selecciona tu Nivel de Solución
+                          1. Configura tu Plan Asistente
                         </h2>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                          Elige entre automatización en WhatsApp o solución Omnicanal completa. Ambos niveles incluyen el Sistema CRM.
+                          El Plan Asistente es el plan disponible actualmente. Elige tu periodo de contratación; el Plan gestor sigue en preparación.
                         </p>
                       </div>
 

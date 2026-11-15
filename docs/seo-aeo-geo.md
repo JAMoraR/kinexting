@@ -8,11 +8,10 @@ Captar búsquedas de negocios de servicios que necesitan atención por WhatsApp,
 
 | URL | Intención principal | Temas relacionados |
 | --- | --- | --- |
-| / | WhatsApp con IA y CRM para negocios | chatbot, automatización de atención, soluciones web |
-| /waitlist | asistente de WhatsApp con IA y agenda automática | CRM de prospectos, página web y catálogo, cobros y suscripciones, validador de ideas |
-| /chatbot-whatsapp-ia | chatbot para WhatsApp con IA | agenda, CRM e integración según proyecto |
-| /desarrollo-web | desarrollo web para negocios | páginas, formularios e integraciones |
-| /automatizacion-negocios | automatización de procesos | seguimiento, validaciones y conexiones entre herramientas |
+| / | Plan Asistente de Kinexting | WhatsApp con IA y CRM, plan disponible |
+| /chatbot-whatsapp-ia | Plan Asistente: WhatsApp con IA y CRM | funciones, agenda, contratación trimestral/anual |
+| /waitlist | próximo Plan gestor de Kinexting | funciones previstas, lista de espera, sin contratación |
+
 
 Validar estas hipótesis con consultas reales en Search Console. No crear seis páginas casi iguales para repetir palabras clave. Publicar páginas independientes cuando haya información suficiente sobre funcionamiento, requisitos, límites y ejemplos originales de cada herramienta.
 
@@ -59,3 +58,10 @@ Google mantiene los fundamentos de SEO para sus experiencias de IA: contenido ú
 ## Auditoría GEO del 15 de noviembre de 2026
 
 Ver `GEO-AUDIT-REPORT.md` en la raíz del proyecto. El sitio público no bloqueaba las páginas comerciales en robots.txt. Se corrigieron respuestas FAQ ausentes del HTML inicial, bloques transparentes sin JavaScript y rutas administrativas/transaccionales indexables. Se añadió `llms.txt` como índice editorial opcional y se centralizó la entidad Kinexting. Permitir entrenamiento de modelos no es requisito para búsqueda; las decisiones sobre GPTBot o ClaudeBot son independientes.
+
+
+## Corrección de oferta pública
+
+El propietario aclaró que únicamente se comercializa el Plan Asistente y que el Plan gestor está en preparación. `MASTER_PLANS` conserva definiciones históricas para administración y registros existentes; no representa la oferta pública. La política `PUBLIC_PLAN_IDS` y `isPublicPlanId` limita catálogo, mapeo de precios y checkout a Asistente. No recorrer `Object.values(MASTER_PLANS)` para contenido público.
+
+Se retiraron de la publicidad los planes Omnicanal, Web App, Chatbot + Web App y Enterprise, y los servicios independientes de desarrollo web y automatización. Sus URLs antiguas redirigen a destinos vigentes y se excluyen del sitemap. La página `/chatbot-whatsapp-ia` describe ahora explícitamente el Plan Asistente. Web y otras funciones del gestor se identifican como futuras.

@@ -10,9 +10,9 @@ export function GET() {
 > ${SITE_DESCRIPTION}
 
 Sitio oficial en español: ${SITE_URL}/. Contacto comercial: ${CONTACT_EMAIL}.
-Los servicios se definen por proyecto o plan; las integraciones y los costos se confirman antes de contratar.
+Oferta vigente: únicamente Plan Asistente, con contratación trimestral o anual. Plan gestor: próximo lanzamiento, sin precio ni fecha anunciados. Los planes antiguos de web, omnicanal y servicios independientes no están disponibles.
 
-## Servicios
+## Plan disponible
 
 ${services.map(service => `- [${service.name}](${SITE_URL}/${service.slug}): ${service.description}`).join('\n')}
 
@@ -22,8 +22,8 @@ ${services.map(service => `- [${service.name}](${SITE_URL}/${service.slug}): ${s
 
 ## Empresa
 
-- [Inicio y planes](${SITE_URL}/): Presentación de Kinexting, servicios y planes. Consultar precios vigentes en el sitio; no se publican importes fijos en este índice.
-- [Sobre Kinexting](${SITE_URL}/sobre-nosotros): Servicios, forma de trabajo y contacto.
+- [Inicio y planes](${SITE_URL}/): Plan Asistente disponible y próximo Plan gestor. Consultar precios vigentes en el sitio; no se publican importes fijos en este índice.
+- [Sobre Kinexting](${SITE_URL}/sobre-nosotros): Plan Asistente, próximo Plan gestor, forma de trabajo y contacto.
 
 ## Optional
 

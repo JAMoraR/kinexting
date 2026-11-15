@@ -1,5 +1,7 @@
 # Auditoría GEO y SEO: Kinexting
 
+> Corrección posterior de oferta: actualmente solo se comercializa el Plan Asistente; el Plan gestor está en preparación. Las observaciones de esta auditoría sobre tres servicios/cuatro planes describen el estado anterior, no la oferta vigente. El catálogo público, contenido, schema, sitemap y llms.txt se ajustaron a esta aclaración.
+
 Fecha: 15 de noviembre de 2026, America/Cancun. Dominio canónico comprobado: https://www.kinexting.com/. Negocio: servicios digitales y software para negocios de servicios; Plan gestor en preparación. Aplicada la skill `geo`, con tres subagentes cubriendo sus cinco áreas: técnico; contenido y schema; visibilidad y plataformas.
 
 ## Diagnóstico
@@ -94,7 +96,7 @@ Se descargaron robots.txt y el sitemap, inicio en ambas variantes para comprobar
 
 Resultados: TypeScript sin errores; build de producción completado con 47 páginas generadas; comprobación SEO de seis páginas públicas, tres rutas noindex, sitemap, robots y llms.txt aprobada; diff sin errores de espacios. No se ejecutaron pruebas visuales de navegador ni mediciones de campo.
 
-Los cambios permanecen locales, sin commit, push ni despliegue efectuados en esta tarea. Necesitan publicación y posterior rastreo; no constituyen mejoras de ranking ya medidas.
+El propietario confirmó posteriormente el despliegue a producción. Una nueva descarga de la home pública verificó la definición “¿Qué es Kinexting y qué ofrece?”, las nuevas preguntas y los tipos Organization, WebSite, WebPage y FAQPage. Esta comprobación acredita publicación del inicio, no cobertura de los índices ni mejoras de ranking.
 
 ## Fuentes oficiales consultadas
 
@@ -102,3 +104,12 @@ Los cambios permanecen locales, sin commit, push ni despliegue efectuados en est
 - OpenAI crawlers: https://developers.openai.com/api/docs/bots
 - Perplexity crawlers: https://docs.perplexity.ai/docs/resources/perplexity-crawlers
 - Anthropic crawlers: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+
+
+## Seguimiento tras publicar: descubrimiento de marca
+
+El propietario probó ChatGPT sin sesión: al proporcionar la URL obtuvo una descripción correcta y tarjetas de productos; al preguntar solo por “Kinexting”, obtuvo propuestas de nombres parecidos o términos ajenos. Es una observación de dos tipos de consulta, no un estudio de visibilidad ni una prueba de que las tarjetas provengan de resultados enriquecidos del buscador.
+
+La nueva búsqueda de marca exacta, marca con WhatsApp y `site:www.kinexting.com` en el motor disponible no recuperó páginas propias; aparecieron coincidencias ajenas en un tesauro. No se atribuye a estas coincidencias la causa de las respuestas de ChatGPT. La evidencia sigue separando acceso/comprensión al proporcionar la URL de descubrimiento por nombre.
+
+Siguiente diagnóstico: inspeccionar el inicio y `/sobre-nosotros` en Google Search Console y Bing Webmaster Tools; comprobar indexación, último rastreo y canonical seleccionado, y enviar sitemap/solicitar rastreo cuando corresponda. No está confirmado si ambas propiedades están verificadas. Después, corroborar perfiles oficiales y referencias externas de marca. No cambiar el nombre ni introducir términos ajenos en la web basándose solo en estas respuestas.

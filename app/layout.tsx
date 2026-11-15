@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'WhatsApp con IA, CRM y páginas web | Kinexting',
+  title: 'Plan Asistente: WhatsApp con IA y CRM | Kinexting',
   keywords: 'Kinexting, digitalización, negocio, crecimiento',
   authors: [
     {
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   },
   // Open Graph
   openGraph: {
-    title: 'WhatsApp con IA, CRM y páginas web | Kinexting',
-    description: 'WhatsApp con IA, CRM y soluciones web para tu negocio. Conoce los planes de Kinexting y el próximo Plan gestor.',
+    title: 'Plan Asistente: WhatsApp con IA y CRM | Kinexting',
+    description: 'Conoce el Plan Asistente de Kinexting para WhatsApp con IA y CRM, y la lista de espera del próximo Plan gestor.',
     url: 'https://www.kinexting.com',
     siteName: 'Kinexting',
     images: [
@@ -63,8 +63,8 @@ export const metadata: Metadata = {
   // Twitter Card
   twitter: {
     card: 'summary_large_image',
-    title: 'WhatsApp con IA, CRM y páginas web | Kinexting',
-    description: 'WhatsApp con IA, CRM y soluciones web para tu negocio. Conoce los planes de Kinexting y el próximo Plan gestor.',
+    title: 'Plan Asistente: WhatsApp con IA y CRM | Kinexting',
+    description: 'Conoce el Plan Asistente de Kinexting para WhatsApp con IA y CRM, y la lista de espera del próximo Plan gestor.',
     images: [
       {
         url: 'https://www.kinexting.com/og-social.png',
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.png',
   },
-  description: 'Automatiza la atención de tu negocio con WhatsApp e IA, CRM y soluciones web. Conoce los planes de Kinexting y la lista de espera del Plan gestor.',
+  description: 'Automatiza tu atención en WhatsApp con IA y CRM con el Plan Asistente. Conoce el próximo Plan gestor y únete a su lista de espera.',
 }
 
 export default function RootLayout({
