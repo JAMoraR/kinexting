@@ -44,7 +44,7 @@ export default function LegalLayout({
   toc,
   children,
   eyebrow = "Documentos legales",
-  supportHref = "mailto:hola@kinexting.com",
+  supportHref = "mailto:kinexting@gmail.com",
   supportLabel = "Contacto legal",
 }: LegalLayoutProps) {
   const pathname = usePathname()
@@ -275,8 +275,8 @@ export default function LegalLayout({
                 <div className="pt-2 border-t border-border/50">
                   <p className="text-xs text-muted-foreground">
                     ¿Tienes dudas contractuales? Escríbenos a{" "}
-                    <a href="mailto:hola@kinexting.com" className="text-primary hover:underline font-medium">
-                      hola@kinexting.com
+                    <a href="mailto:kinexting@gmail.com" className="text-primary hover:underline font-medium">
+                      kinexting@gmail.com
                     </a>
                   </p>
                 </div>

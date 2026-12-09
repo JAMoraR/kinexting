@@ -534,7 +534,7 @@ export default function AboutPage() {
                   Consultar el Plan Asistente
                 </Button>
               </Link>
-              <Link href="mailto:contacto@kinexting.com">
+              <Link href="mailto:kinexting@gmail.com">
                 <Button variant="outline" className="w-full h-11">
                   Contactar al equipo
                 </Button>

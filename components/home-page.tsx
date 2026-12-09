@@ -1633,8 +1633,8 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white">Soporte</h3>
-                      <a href="mailto:soporte@kinexting.com" className="text-muted-foreground hover:text-foreground transition-colors break-all">
-                        soporte@kinexting.com
+                      <a href="mailto:kinexting@gmail.com" className="text-muted-foreground hover:text-foreground transition-colors break-all">
+                        kinexting@gmail.com
                       </a>
                     </div>
                   </div>
@@ -1658,8 +1658,8 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white">Contacto</h3>
-                      <a href="mailto:contacto@kinexting.com" className="text-muted-foreground hover:text-foreground transition-colors break-all">
-                        contacto@kinexting.com
+                      <a href="mailto:kinexting@gmail.com" className="text-muted-foreground hover:text-foreground transition-colors break-all">
+                        kinexting@gmail.com
                       </a>
                     </div>
                   </div>
@@ -1768,7 +1768,7 @@ export default function Home({ overview }: { overview: React.ReactNode }) {
               <p className="text-sm text-slate-400 mb-5 max-w-sm">
                 Plan Asistente para WhatsApp con IA y CRM. Próximamente, Plan gestor: conoce las funciones previstas y únete a su lista de espera.
               </p>
-              <a href="mailto:contacto@kinexting.com" className="text-sm text-slate-300 underline underline-offset-4">contacto@kinexting.com</a>
+              <a href="mailto:kinexting@gmail.com" className="text-sm text-slate-300 underline underline-offset-4">kinexting@gmail.com</a>
             </motion.div>
 
             {/* BLOQUE DERECHO - COLUMNA 1: Servicios */}

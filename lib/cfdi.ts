@@ -363,7 +363,7 @@ export function generateCfdiPdfBuffer(inv: InvoiceData): Promise<Buffer> {
         .fontSize(7)
         .font("Helvetica")
         .fillColor("#94a3b8")
-        .text("Kinexting Technologies • Soporte Fiscal: facturacion@kinexting.com • Verificado en Servidor SAT", 40, 720, {
+        .text("Kinexting Technologies • Soporte Fiscal: kinexting@gmail.com • Verificado en Servidor SAT", 40, 720, {
           align: "center",
           width: 532,
         })

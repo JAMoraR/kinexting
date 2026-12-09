@@ -2,7 +2,7 @@
 export const SITE_URL = 'https://www.kinexting.com'
 export const SITE_NAME = 'Kinexting'
 export const SITE_DESCRIPTION = 'Kinexting ofrece el Plan Asistente para WhatsApp con IA y CRM. Próximamente, el Plan gestor reunirá más herramientas para negocios de servicios.'
-export const CONTACT_EMAIL = 'contacto@kinexting.com'
+export const CONTACT_EMAIL = 'kinexting@gmail.com'
 
 export const organizationSchema = {
   '@type': 'Organization',

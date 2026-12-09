@@ -42,7 +42,7 @@ function ServiceVisual({ service }: { service: Service }) {
 
 export default function ServicePage({ service }: { service: Service }) {
   const url = `${site}/${service.slug}`
-  const contact = `mailto:contacto@kinexting.com?subject=${encodeURIComponent(`Consulta sobre ${service.name}`)}`
+  const contact = `mailto:kinexting@gmail.com?subject=${encodeURIComponent(`Consulta sobre ${service.name}`)}`
   return (
     <div className="min-h-screen bg-background text-foreground">
       <StructuredData data={{
